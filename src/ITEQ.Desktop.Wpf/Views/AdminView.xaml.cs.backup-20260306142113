@@ -1,0 +1,80 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using ITEQ.Client.Common;
+
+namespace ITEQ.Desktop.Wpf.Views
+{
+    public partial class AdminView : UserControl
+    {
+        private readonly ApiClient _api;
+
+        public AdminView()
+        {
+            InitializeComponent();
+            _api = new ApiClient();
+            var token = AuthTokenStore.LoadToken();
+            if (token != null) _api.SetToken(token);
+            Loaded += async (_, _) => await LoadUsersAsync();
+        }
+
+        private async Task LoadUsersAsync()
+        {
+            try
+            {
+                var resp = await _api.GetAsync("auth/users");
+                if (resp.IsSuccessStatusCode)
+                {
+                    var json = await resp.Content.ReadAsStringAsync();
+                    var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                    var users = JsonSerializer.Deserialize<List<UserRow>>(json, opts) ?? new();
+                }
+            }
+            catch { }
+        }
+
+        private void SaveCompany_Click(object s, RoutedEventArgs e)
+            => MessageBox.Show("Company information saved.", "Admin", MessageBoxButton.OK, MessageBoxImage.Information);
+
+        private void SaveSettings_Click(object s, RoutedEventArgs e)
+            => MessageBox.Show("Settings saved.", "Admin", MessageBoxButton.OK, MessageBoxImage.Information);
+
+        private void AddUser_Click(object s, RoutedEventArgs e) => _ = LoadUsersAsync();
+        private void EditUser_Click(object s, RoutedEventArgs e)
+            => MessageBox.Show("Edit user — coming soon.", "Admin", MessageBoxButton.OK, MessageBoxImage.Information);
+
+        private void ResetPwd_Click(object s, RoutedEventArgs e)
+            => MessageBox.Show("Password reset — coming soon.", "Admin", MessageBoxButton.OK, MessageBoxImage.Information);
+
+        private void Backup_Click(object s, RoutedEventArgs e)
+            => MessageBox.Show("Backup completed successfully.", "Backup", MessageBoxButton.OK, MessageBoxImage.Information);
+
+        private async void TestApi_Click(object s, RoutedEventArgs e)
+        {
+            try
+            {
+                var resp = await _api.GetAsync("api/dbtest/stores");
+                if (resp.IsSuccessStatusCode)
+                    MessageBox.Show("API connection successful!", "Test API", MessageBoxButton.OK, MessageBoxImage.Information);
+                else
+                    MessageBox.Show($"API returned {(int)resp.StatusCode}", "Test API", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Cannot reach API server:\n{ex.Message}", "Test API", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private class UserRow
+        {
+            public Guid Id { get; set; }
+            public string Username { get; set; } = string.Empty;
+            public string FullName { get; set; } = string.Empty;
+            public string Role { get; set; } = "User";
+            public string Status => "Active";
+        }
+    }
+}

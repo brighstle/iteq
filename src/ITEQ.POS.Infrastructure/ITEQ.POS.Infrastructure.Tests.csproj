@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <Nullable>enable</Nullable>
+
+    <!-- IMPORTANT: This test csproj sits in the same folder as production code.
+         Disable default wildcard includes so it doesn't compile PosDbContext.cs etc. -->
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+
+  <!-- Compile ONLY test files inside the Tests subfolder -->
+  <ItemGroup>
+    <Compile Include="ITEQ.POS.Infrastructure.Tests\**\*.cs" />
+  </ItemGroup>
+
+  <!-- Only include non-code test assets if you have them -->
+  <ItemGroup>
+    <None Include="ITEQ.POS.Infrastructure.Tests\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0" />
+    <PackageReference Include="xunit" Version="2.6.6" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.6" />
+    <PackageReference Include="FluentAssertions" Version="6.12.0" />
+    <PackageReference Include="Humanizer.Core" Version="2.14.1" />
+  </ItemGroup>
+
+  <!-- Correct reference: production csproj is in the SAME directory -->
+  <ItemGroup>
+    <ProjectReference Include="ITEQ.POS.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

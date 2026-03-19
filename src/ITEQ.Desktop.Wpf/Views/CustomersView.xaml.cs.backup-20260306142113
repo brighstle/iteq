@@ -1,0 +1,40 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using ITEQ.Client.Common;
+
+namespace ITEQ.Desktop.Wpf.Views
+{
+    public partial class CustomersView : UserControl
+    {
+        private readonly ApiClient _api;
+
+        public CustomersView()
+        {
+            InitializeComponent();
+            _api = new ApiClient();
+            var token = AuthTokenStore.LoadToken();
+            if (token != null) _api.SetToken(token);
+            Loaded += async (_, _) => await LoadAsync();
+        }
+
+        private async Task LoadAsync()
+        {
+            try
+            {
+                var resp = await _api.GetAsync("api/placeholder");
+                if (resp.IsSuccessStatusCode) { }
+            }
+            catch { }
+        }
+
+        private void Add_Click(object sender, RoutedEventArgs e) { }
+        private void Edit_Click(object sender, RoutedEventArgs e) { }
+        private void Delete_Click(object sender, RoutedEventArgs e) { }
+        private void Refresh_Click(object sender, RoutedEventArgs e) => _ = LoadAsync();
+    }
+}

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ITEQ.Wms.Infrastructure\ITEQ.Wms.Infrastructure.csproj" />
+    <ProjectReference Include="..\ITEQ.Wms.Domain\ITEQ.Wms.Domain.csproj" />
+    <ProjectReference Include="..\ITEQ.Shared\ITEQ.Shared.csproj" />
+  </ItemGroup>
+</Project>

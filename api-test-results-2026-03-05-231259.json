@@ -1,0 +1,82 @@
+[
+  {
+    "Description": "Health Check",
+    "Endpoint": "/health",
+    "Status": 200,
+    "Success": true,
+    "Method": "GET",
+    "Message": "✅ Status: 200"
+  },
+  {
+    "Description": "API Version",
+    "Endpoint": "/version",
+    "Status": 200,
+    "Success": true,
+    "Method": "GET",
+    "Message": "✅ Status: 200"
+  },
+  {
+    "Description": "Database Ping",
+    "Endpoint": "/db/ping",
+    "Status": 200,
+    "Success": true,
+    "Method": "GET",
+    "Message": "✅ Status: 200"
+  },
+  {
+    "Description": "User Login",
+    "Endpoint": "/auth/login",
+    "Status": 401,
+    "Success": false,
+    "Method": "POST",
+    "Message": "❌ Error: Response status code does not indicate success: 401 (Unauthorized)."
+  },
+  {
+    "Description": "Get Unsynced POS Sales",
+    "Endpoint": "/api/pos/sales/unsynced",
+    "Status": 500,
+    "Success": false,
+    "Method": "GET",
+    "Message": "❌ Error: Response status code does not indicate success: 500 (Internal Server Error)."
+  },
+  {
+    "Description": "Get All Products",
+    "Endpoint": "/api/products",
+    "Status": 500,
+    "Success": false,
+    "Method": "GET",
+    "Message": "❌ Error: Response status code does not indicate success: 500 (Internal Server Error)."
+  },
+  {
+    "Description": "Get Inventory",
+    "Endpoint": "/api/inventory",
+    "Status": 404,
+    "Success": false,
+    "Method": "GET",
+    "Message": "❌ Error: Response status code does not indicate success: 404 (Not Found)."
+  },
+  {
+    "Description": "Get WMS Data",
+    "Endpoint": "/api/wms",
+    "Status": 404,
+    "Success": false,
+    "Method": "GET",
+    "Message": "❌ Error: Response status code does not indicate success: 404 (Not Found)."
+  },
+  {
+    "Description": "Get ERP Data",
+    "Endpoint": "/api/erp",
+    "Status": 404,
+    "Success": false,
+    "Method": "GET",
+    "Message": "❌ Error: Response status code does not indicate success: 404 (Not Found)."
+  },
+  {
+    "Description": "Get Company Info",
+    "Endpoint": "/api/companyinfo",
+    "Status": 200,
+    "Success": true,
+    "Method": "GET",
+    "Message": "✅ Status: 200"
+  }
+]

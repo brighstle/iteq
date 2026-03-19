@@ -1,0 +1,26 @@
+using System;
+using System.Windows;
+
+namespace ITEQ.Desktop.Wpf.Views
+{
+    public partial class VendorDialog : Window
+    {
+        public bool DialogResult { get; set; }
+
+        public VendorDialog()
+        {
+            InitializeComponent();
+        }
+
+        private void Cancel_Click(object sender, RoutedEventArgs e) 
+        {
+            this.Close();
+        }
+
+        private void Save_Click(object sender, RoutedEventArgs e) 
+        {
+            DialogResult = true;
+            this.Close();
+        }
+    }
+}

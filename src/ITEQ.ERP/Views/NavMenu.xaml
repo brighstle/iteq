@@ -1,0 +1,12 @@
+<UserControl x:Class="ITEQ.ERP.Views.NavMenu"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Height="Auto" Width="200">
+    <StackPanel>
+        <Button Content="Customers" Name="BtnCustomers" Margin="5"/>
+        <Button Content="Suppliers" Name="BtnSuppliers" Margin="5"/>
+        <Button Content="Products" Name="BtnProducts" Margin="5"/>
+        <Button Content="COA" Name="BtnCOA" Margin="5"/>
+        <Button Content="Reports" Name="BtnReports" Margin="5"/>
+    </StackPanel>
+</UserControl>

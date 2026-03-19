@@ -1,0 +1,132 @@
+<UserControl x:Class="ITEQ.Desktop.Wpf.Views.EndOfDayView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="#F0F0F0" FontFamily="Segoe UI" FontSize="11">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryColor}" Padding="16,12">
+            <TextBlock Text="End of Day - Z-Report and Shift Close" FontSize="16" FontWeight="Bold" Foreground="White"/>
+        </Border>
+
+        <!-- Summary Section -->
+        <Border Grid.Row="1" Background="White" Padding="16" BorderBrush="{StaticResource BorderColor}" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Total Sales -->
+                <Border Grid.Column="0" Background="#F5F5F5" CornerRadius="4" Padding="12" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Total Sales" FontSize="10" Foreground="#666" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding TotalSales, StringFormat={}${0:N2}}" FontSize="18" FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryColor}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Transaction Count -->
+                <Border Grid.Column="1" Background="#F5F5F5" CornerRadius="4" Padding="12" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Transactions" FontSize="10" Foreground="#666" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding TransactionCount}" FontSize="18" FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryColor}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Total Tax -->
+                <Border Grid.Column="2" Background="#F5F5F5" CornerRadius="4" Padding="12" Margin="0,0,8,0">
+                    <StackPanel>
+                        <TextBlock Text="Total Tax" FontSize="10" Foreground="#666" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding TotalTax, StringFormat={}${0:N2}}" FontSize="18" FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryColor}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Shift Info -->
+                <Border Grid.Column="3" Background="#F5F5F5" CornerRadius="4" Padding="12">
+                    <StackPanel>
+                        <TextBlock Text="Shift ID" FontSize="10" Foreground="#666" FontWeight="SemiBold"/>
+                        <TextBlock Text="{Binding CurrentShiftId, StringFormat={}#{0}}" FontSize="14" FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryColor}" Margin="0,4,0,0"/>
+                        <TextBlock Text="Status: Open" FontSize="9" Foreground="#999" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Payment Methods & Details -->
+        <Grid Grid.Row="2" Margin="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Payment Breakdown -->
+            <Border Grid.Column="0" Background="White" CornerRadius="4" BorderBrush="{StaticResource BorderColor}"
+                    BorderThickness="1" Padding="16" Margin="0,0,6,0">
+                <StackPanel>
+                    <TextBlock Text="Payment Breakdown" FontSize="12" FontWeight="Bold" Foreground="{StaticResource PrimaryColor}" Margin="0,0,0,12"/>
+                    <DataGrid ItemsSource="{Binding PaymentMethods}" AutoGenerateColumns="False" Height="300" BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Method" Binding="{Binding Method}" Width="*"/>
+                            <DataGridTextColumn Header="Amount" Binding="{Binding Amount, StringFormat={}${0:N2}}" Width="120"/>
+                            <DataGridTextColumn Header="Count" Binding="{Binding Count}" Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- Actions -->
+            <StackPanel Grid.Column="1" Margin="6,0,0,0">
+                <Border Background="White" CornerRadius="4" BorderBrush="{StaticResource BorderColor}"
+                        BorderThickness="1" Padding="16" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="End of Shift Actions" FontSize="12" FontWeight="Bold" Foreground="{StaticResource PrimaryColor}" Margin="0,0,0,16"/>
+
+                        <!-- Reconciliation -->
+                        <Border Background="#FFFACD" BorderBrush="#FFD700" BorderThickness="1" CornerRadius="4" Padding="12" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="[!] Reconciliation Required" FontSize="10" FontWeight="SemiBold" Foreground="#666"/>
+                                <TextBlock Text="Please verify the till and reconcile before closing." FontSize="9" Foreground="#666" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Close Buttons -->
+                        <Button Content="[P] Print Z-Report" Padding="12,10" Background="{StaticResource SecondaryColor}"
+                                Foreground="White" Command="{Binding PrintZReportCommand}" Cursor="Hand" Margin="0,0,0,8"/>
+                        <Button Content="[E] Export Daily Summary" Padding="12,10" Background="{StaticResource SecondaryColor}"
+                                Foreground="White" Command="{Binding ExportSummaryCommand}" Cursor="Hand" Margin="0,0,0,12"/>
+                        <Button Content="[✓] Close Shift" Padding="12,10" Background="{StaticResource SuccessColor}"
+                                Foreground="White" FontWeight="Bold" Command="{Binding CloseShiftCommand}" Cursor="Hand"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Recent Info -->
+                <Border Background="White" CornerRadius="4" BorderBrush="{StaticResource BorderColor}"
+                        BorderThickness="1" Padding="16">
+                    <StackPanel>
+                        <TextBlock Text="Shift Details" FontSize="11" FontWeight="Bold" Foreground="{StaticResource PrimaryColor}" Margin="0,0,0,8"/>
+                        <TextBlock Text="{Binding OpenedTime, StringFormat={}Opened: {0:MMM dd, yyyy HH:mm}}" FontSize="9" Foreground="#666"/>
+                        <TextBlock Text="{Binding CashierName, StringFormat={}Cashier: {0}}" FontSize="9" Foreground="#666" Margin="0,4,0,0"/>
+                        <TextBlock Text="{Binding TerminalId, StringFormat={}Terminal: {0}}" FontSize="9" Foreground="#666" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="3" Background="{StaticResource PrimaryColor}" Padding="12,4">
+            <TextBlock Text="{Binding StatusMessage}" Foreground="#AACCEE" FontSize="10"/>
+        </Border>
+    </Grid>
+</UserControl>

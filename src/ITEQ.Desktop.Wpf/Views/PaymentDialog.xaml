@@ -1,0 +1,125 @@
+<Window x:Class="ITEQ.Desktop.Wpf.Views.PaymentDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Process Payment" Height="310" Width="420"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="#F5F5F5" WindowStyle="ToolWindow">
+    <Grid Margin="16,14,16,14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Total due -->
+        <Border Grid.Row="0" Background="#1A3A52" CornerRadius="6" Padding="14,10" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="TOTAL AMOUNT DUE" FontSize="10" FontWeight="Bold"
+                           Foreground="#AACCEE"/>
+                <TextBlock x:Name="TotalText" Text="KES 0.00" FontSize="26"
+                           FontWeight="Bold" Foreground="White" Margin="0,3,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Payment method label -->
+        <TextBlock Grid.Row="1" Text="Payment Method" FontWeight="SemiBold"
+                   FontSize="12" Foreground="#333333" Margin="0,0,0,6"/>
+
+        <!-- Radio buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10">
+            <RadioButton x:Name="CashRadio" Content="  Cash" IsChecked="True"
+                         GroupName="PayMethod" FontSize="13" Margin="0,0,20,0"
+                         Checked="PayMethod_Checked"/>
+            <RadioButton x:Name="CardRadio" Content="  Card"
+                         GroupName="PayMethod" FontSize="13" Margin="0,0,20,0"
+                         Checked="PayMethod_Checked"/>
+            <RadioButton x:Name="MpesaRadio" Content="  MPesa"
+                         GroupName="PayMethod" FontSize="13"
+                         Checked="PayMethod_Checked"/>
+        </StackPanel>
+
+        <!-- Amount paid -->
+        <TextBlock Grid.Row="3" Text="Amount Paid (KES)" FontWeight="SemiBold"
+                   FontSize="12" Foreground="#333333" Margin="0,0,0,4"/>
+        <TextBox Grid.Row="4" x:Name="AmountPaidBox" FontSize="14" Padding="8,6"
+                 Margin="0,0,0,8" BorderBrush="#CCCCCC" BorderThickness="1"
+                 TextChanged="Amount_TextChanged"/>
+
+        <!-- Change Due (Cash only) -->
+        <StackPanel Grid.Row="5" x:Name="ChangeDuePanel" Visibility="Collapsed" Margin="0,0,0,8">
+            <Border Background="#E8F5E9" CornerRadius="4" Padding="10,8" BorderBrush="#27AE60" BorderThickness="1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Change Due" FontWeight="SemiBold"
+                               FontSize="11" Foreground="#1B5E20"/>
+                    <TextBlock x:Name="ChangeDueText" Grid.Column="1" Text="KES 0.00" FontSize="13"
+                               FontWeight="Bold" Foreground="#27AE60"/>
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <!-- Reference field (Card / MPesa only) -->
+        <StackPanel Grid.Row="6" x:Name="ReferencePanel" Visibility="Collapsed">
+            <TextBlock Text="Reference / Transaction ID" FontWeight="SemiBold"
+                       FontSize="12" Foreground="#333333" Margin="0,0,0,4"/>
+            <TextBox x:Name="ReferenceBox" FontSize="13" Padding="8,6"
+                     BorderBrush="#CCCCCC" BorderThickness="1"/>
+        </StackPanel>
+
+        <!-- spacer -->
+        <Grid Grid.Row="7"/>
+
+        <!-- Confirm / Cancel -->
+        <Grid Grid.Row="8" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Content="Cancel" Click="Cancel_Click"
+                    Background="#DDDDDD" Foreground="#444444" Padding="8,9"
+                    BorderThickness="0" Cursor="Hand" FontSize="12">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#CCCCCC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+            <Button Grid.Column="2" x:Name="PayButton" Content="Confirm Payment"
+                    Click="Pay_Click"
+                    Background="#27AE60" Foreground="White" Padding="8,9"
+                    BorderThickness="0" Cursor="Hand" FontSize="13" FontWeight="SemiBold">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#1E8449"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </Grid>
+    </Grid>
+</Window>

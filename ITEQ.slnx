@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ITEQ.Client.Common/ITEQ.Client.Common.csproj" />
+    <Project Path="src/ITEQ.ERP/ITEQ.ERP.csproj" />
+    <Project Path="src/ITEQ.POS/ITEQ.POS.csproj" />
+    <Project Path="src/ITEQ.Server.Api/ITEQ.Server.Api.csproj" />
+    <Project Path="src/ITEQ.Server.Domain/ITEQ.Server.Domain.csproj" />
+    <Project Path="src/ITEQ.Server.Infrastructure/ITEQ.Server.Infrastructure.csproj" />
+    <Project Path="src/ITEQ.Server.Service/ITEQ.Server.Service.csproj" />
+    <Project Path="src/ITEQ.Shared/ITEQ.Shared.csproj" />
+    <Project Path="src/ITEQ.WMS/ITEQ.WMS.csproj" />
+  </Folder>
+</Solution>

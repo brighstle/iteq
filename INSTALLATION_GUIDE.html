@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ITEQ Enterprise System - Installation Guide</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; background: #f9f9f9; color: #222; }
+        h1, h2, h3 { color: #1a4a7a; }
+        code, pre { background: #eee; padding: 2px 6px; border-radius: 3px; }
+        .section { margin-bottom: 2em; }
+        ul { margin-top: 0.5em; }
+        .notice { background: #fffbe6; border-left: 4px solid #ffe066; padding: 1em; margin: 1em 0; }
+        .troubleshoot { background: #f8d7da; border-left: 4px solid #dc3545; padding: 1em; margin: 1em 0; }
+    </style>
+</head>
+<body>
+    <h1>ITEQ Enterprise System<br>Installation Guide</h1>
+    <div class="section">
+        <h2>1. System Requirements</h2>
+        <ul>
+            <li>Windows 10/11 (64-bit)</li>
+            <li>.NET 8.0 Runtime (self-contained, but .NET Desktop Runtime recommended)</li>
+            <li>PostgreSQL 13 or newer (local or remote)</li>
+            <li>Administrator privileges for installation</li>
+        </ul>
+    </div>
+    <div class="section">
+        <h2>2. Prerequisites</h2>
+        <ul>
+            <li>Ensure PostgreSQL is installed and running, or have access to an existing PostgreSQL server.</li>
+            <li>Make note of your database host, port, username, and password.</li>
+        </ul>
+    </div>
+    <div class="section">
+        <h2>3. Installation Steps</h2>
+        <ol>
+            <li><b>Run the Installer:</b><br>
+                <ul>
+                    <li>Locate <code>ITEQ-Setup.exe</code> in the <code>installer/output/ITEQ-Setup/</code> folder.</li>
+                    <li>Double-click to launch the installer wizard.</li>
+                </ul>
+            </li>
+            <li><b>Follow the Wizard:</b><br>
+                <ul>
+                    <li>Accept the license agreement.</li>
+                    <li>Choose installation type (single or multi-computer).</li>
+                    <li>Enter PostgreSQL connection details when prompted.</li>
+                    <li>Click <b>Install</b> and wait for completion.</li>
+                </ul>
+            </li>
+            <li><b>Finish & Launch:</b><br>
+                <ul>
+                    <li>On completion, you may choose to launch the ITEQ Desktop app immediately.</li>
+                    <li>Shortcuts will be created in the Start Menu and optionally on the Desktop.</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+    <div class="section">
+        <h2>4. Manual Build (Developers Only)</h2>
+        <ol>
+            <li>Open a terminal in the <code>ITEQ/</code> directory.</li>
+            <li>Run <code>dotnet build</code> to build all projects.</li>
+            <li>To run the API locally:<br>
+                <code>cd src/ITEQ.Server.Api<br>dotnet run</code>
+            </li>
+            <li>To run the desktop app:<br>
+                <code>cd src/ITEQ.Desktop.Wpf<br>dotnet run</code>
+            </li>
+        </ol>
+    </div>
+    <div class="section">
+        <h2>5. Troubleshooting</h2>
+        <div class="troubleshoot">
+            <b>Missing Shortcut Error:</b><br>
+            Ensure the installer output includes <code>payload/desktop/ITEQ.Desktop.Wpf.exe</code>.<br>
+            Rebuild using <code>build-installer.ps1</code> if needed.
+        </div>
+        <div class="troubleshoot">
+            <b>Database Connection Fails:</b><br>
+            Double-check your PostgreSQL credentials and network access.<br>
+            Ensure the database is running and accessible from the server.
+        </div>
+        <div class="troubleshoot">
+            <b>Permissions Issues:</b><br>
+            Run the installer as Administrator.<br>
+            Check antivirus or security software if files are blocked.
+        </div>
+    </div>
+    <div class="section">
+        <h2>6. License Agreement</h2>
+        <div class="notice">
+            By installing or using this software, you agree to the terms of the ITEQ Solutions Ltd End User License Agreement (EULA).<br>
+            See <code>installer/LICENSE_AGREEMENT.txt</code> for full terms.
+        </div>
+    </div>
+    <div class="section">
+        <h2>7. Support</h2>
+        <p>For technical support, contact ITEQ Solutions Ltd.<br>
+        (Contact details to be provided in the LICENSE_AGREEMENT.txt)</p>
+    </div>
+</body>
+</html>

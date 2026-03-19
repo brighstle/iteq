@@ -1,0 +1,10 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>ITEQ.Installer.Wix</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WiX" Version="4.*" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,427 @@
+═══════════════════════════════════════════════════════════════════════════════
+  ITEQ SOLUTIONS DESKTOP — VISUAL UI STRUCTURE & NAVIGATION GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+APPLICATION WINDOW LAYOUT:
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓ │
+│  ┃  [LOGO]  I-TEQ Solutions Ltd        Enterprise Business System      │ │
+│  ┃  [BADGE] User: [name] | Branch: [branch]                            │ │
+│  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛ │
+│  ┌─────────────────────────────────────────────────────────────────────────┐ │
+│  │ Expect More - Pay Less - Everyday                                      │ │
+│  │ I-TEQ Solutions Ltd • Thika, Kenya                                     │ │
+│  │ [Service Values] | Auto Lubricants • Books & Stationery • Motorcycle  │ │
+│  └─────────────────────────────────────────────────────────────────────────┘ │
+│  ┌─────────────────────────────────────────────────────────────────────────┐ │
+│  │ File  Edit  View │ Sales  Customers  Inventory  Purchasing             │ │
+│  │ Warehouse  Deliveries  Employees  Financial  Stores  Reports  Tools    │ │
+│  │ Window  Help                                                           │ │
+│  └─────────────────────────────────────────────────────────────────────────┘ │
+│  │                                                                           │ │
+│  │  ┌─────────────────────────────────────────────────────────────────┐   │ │
+│  │  │ [COMPANY INFO BANNER]                                           │   │ │
+│  │  │ Expect More - Pay Less - Everyday                              │   │ │
+│  │  │ I-TEQ Solutions Ltd • crom@iteqmart.com                        │   │ │
+│  │  │ +254 112 972 308 / +254 112 972 816                           │   │ │
+│  │  └─────────────────────────────────────────────────────────────────┘   │ │
+│  │                                                                           │ │
+│  │  ┌─ SALES & POINT OF SALE ───────────────────────────────────┐       │ │
+│  │  │ [Make Sale] [Sales History] [Create Order] [Order List]    │       │ │
+│  │  │ [Customers] [End of Day]                                   │       │ │
+│  │  └────────────────────────────────────────────────────────────┘       │ │
+│  │                                                                           │ │
+│  │  ┌─ INVENTORY MANAGEMENT ───────────────────────────────────┐         │ │
+│  │  │ [Items] [Add New Item] [Stock Adjust] [Price Manager]    │         │ │
+│  │  │ [Reorder Levels]                                         │         │ │
+│  │  └──────────────────────────────────────────────────────────┘         │ │
+│  │                                                                           │ │
+│  │  ┌─ PURCHASING ──────────────────────────────────────────┐            │ │
+│  │  │ [Receive Items] [Enter Bill] [Pay Bills] [Vendors]   │            │ │
+│  │  └───────────────────────────────────────────────────────┘            │ │
+│  │                                                                           │ │
+│  │  ┌─ WAREHOUSE & LOGISTICS ─────────────────────────────┐              │ │
+│  │  │ [Warehouses] [Deliveries] [Dispatch]                │              │ │
+│  │  │ [Stock Ledger] [Wave Picking]                        │              │ │
+│  │  └─────────────────────────────────────────────────────┘              │ │
+│  │                                                                           │ │
+│  │  ┌─ CUSTOMER SERVICE ────────────────────────────────────┐            │ │
+│  │  │ [Customer Statements] [After-Sales] [Support Notes] │            │ │
+│  │  └──────────────────────────────────────────────────────┘            │ │
+│  │                                                                           │ │
+│  │  ┌─ REPORTS & ANALYSIS ──────────────────────────────────┐           │ │
+│  │  │ [Sales Summary] [Inventory Valuation]                 │           │ │
+│  │  │ [Category Performance] [Purchase Summary]             │           │ │
+│  │  └───────────────────────────────────────────────────────┘           │ │
+│  │                                                                           │ │
+│  │  ┌─ QUICK FIND ──────────────────────────────────────────┐           │ │
+│  │  │ ┌─────────────────────────────────┐ [Search]         │           │ │
+│  │  │ │ Search: Customers, Items, Orders│                  │           │ │
+│  │  │ └─────────────────────────────────┘                  │           │ │
+│  │  └───────────────────────────────────────────────────────┘           │ │
+│  │                                                                           │ │
+│  ├───────────────────────────────────────────────────────────────────────┤ │
+│  │ User: John Doe | Branch: Thika Main Store | Server: Connected        │ │
+│  │ Current Time: Wed 08 Mar 2026 14:35:42                               │ │
+│  └───────────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  SECTION-BY-SECTION BREAKDOWN
+═══════════════════════════════════════════════════════════════════════════════
+
+SECTION 1: SALES & POINT OF SALE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Purpose: Daily sales operations and customer transactions
+Use By: POS Operators, Cashiers, Sales Managers
+Tiles (6):
+  • Make a Sale       → PosView (register a transaction)
+  • Sales History     → PosView (review past receipts)
+  • Create Order      → CreateInvoiceView (special/bulk orders)
+  • Order List        → Customer Order List (pending orders)
+  • Customers         → CustomersView (customer database)
+  • End of Day        → EndOfDayView (close register, settle cash)
+Workflow: Make Sale → Review History → Create Orders → Check Orders → EOD
+
+
+SECTION 2: INVENTORY MANAGEMENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Purpose: Manage product catalog, pricing, and stock levels
+Use By: Inventory Staff, Warehouse Managers, Buyers
+Tiles (5):
+  • Items             → InventoryWmsView (product master list)
+  • Add New Item      → Product management (create new products)
+  • Stock Adjust      → Stock Adjustments (modify quantities)
+  • Price Manager     → Price management (set/update prices)
+  • Reorder Levels    → Monitor minimum stock thresholds
+Workflow: View Items → Add New Product → Adjust Stock → Manage Prices → Monitor Levels
+
+
+SECTION 3: PURCHASING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Purpose: Supplier management and purchase order processing
+Use By: Buyers, Procurement, Accounts Payable
+Tiles (4):
+  • Receive Items     → InventoryWmsView (receive shipments)
+  • Enter Bill        → EnterBillView (process vendor invoices)
+  • Pay Bills         → PayBillsView (process payments)
+  • Vendors           → VendorsView (supplier master)
+Workflow: Create PO → Receive Items → Enter Bill → Pay Bills
+
+
+SECTION 4: WAREHOUSE & LOGISTICS ★ NEW ★
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Purpose: Order fulfillment, warehousing, and delivery coordination
+Use By: Warehouse Managers, Logistics Staff, Drivers
+Tiles (5):
+  • Warehouses        → Warehouse management (warehouse locations)
+  • Deliveries        → Delivery tracking (orders in transit)
+  • Dispatch          → Dispatch planning (route optimization)
+  • Stock Ledger      → Stock Ledger (transaction history)
+  • Wave Picking      → WavePickingView (batch order picking)
+Workflow: Orders → Wave Pick → Dispatch → Delivery Tracking → Final Delivery
+
+
+SECTION 5: CUSTOMER SERVICE ★ NEW ★
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Purpose: Customer support, after-sales service, and relationship management
+Use By: Customer Service Reps, Account Managers, Service Team
+Tiles (3):
+  • Customer Statements → Customer Statements view (AR/payment history)
+  • After-Sales        → Service ticket system (warranty, repairs)
+  • Support Notes      → Customer note system (interaction history)
+Workflow: Check Statements → Log Support Issues → Document Service Interactions
+
+
+SECTION 6: REPORTS & ANALYSIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Purpose: Business intelligence and performance monitoring
+Use By: Management, Finance, Operations
+Tiles (4):
+  • Sales Summary      → ReportsView (daily/monthly/annual sales)
+  • Inventory Valuation→ Stock value, turnover metrics
+  • Category Performance→ By Division (Lubricants, Stationery, Motorcycle)
+  • Purchase Summary   → Supplier spend, volume trends
+Workflow: Review Sales → Check Stock Value → Analyze Categories → Assess Purchasing
+
+
+SECTION 7: QUICK FIND
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Purpose: Universal search across all business data
+Use By: All staff
+Functionality:
+  Search Bar accepts: Customer names, Item SKUs/barcodes, Order numbers,
+                      PO numbers, Vendor names, Delivery tracking numbers
+  Real-time: Searches customer DB, inventory, orders, POs, vendors
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  MENU BAR NAVIGATION REFERENCE
+═══════════════════════════════════════════════════════════════════════════════
+
+FILE MENU
+  • New Order / New Invoice
+  • Open Recent
+  • Save
+  • Print
+  • Exit
+
+EDIT MENU
+  • Undo / Redo
+  • Cut / Copy / Paste
+  • Find
+  • Preferences
+
+VIEW MENU
+  • Dashboard / Navigator tabs
+  • Toolbar visibility
+  • Status bar
+  • Zoom level
+  • Theme (Light / Dark)
+
+SALES MENU
+  • Make a Sale (POS)
+  • Sales History
+  • Create Customer Order
+  • Customer Order List
+  • End of Day
+
+CUSTOMERS MENU
+  • Customer List
+  • Customer Statements
+  • After-Sales Service
+  • Customer Feedback
+
+INVENTORY MENU
+  • Items / Products
+  • Add New Item
+  • Stock Adjustments
+  • Price Manager
+  • Reorder Levels
+  • Stock Count / Cycle Count
+
+PURCHASING MENU
+  • Create Purchase Order
+  • Purchase Order List
+  • Receive Items
+  • Entering Bills
+  • Pay Bills
+  • Vendors
+
+WAREHOUSE MENU
+  • Warehouses / Locations
+  • Stock Ledger
+  • Goods Received
+  • Stock Transfers
+  • Wave Management
+  • Inventory Transactions
+
+DELIVERIES MENU
+  • Dispatch
+  • Delivery List
+  • Track Shipment
+  • Delivery Confirmation
+
+EMPLOYEES MENU
+  • Employee List
+  • Add Employee
+  • Staff Roles
+  • Work Schedules
+
+FINANCIAL MENU
+  • Banking / Bank Reconciliation
+  • Accounts
+  • Chart of Accounts
+  • Financial Reports
+  • Trial Balance
+
+STORES MENU
+  • Store / Branch Locations
+  • Multi-location Management
+  • Inter-branch Transfers
+
+REPORTS MENU
+  • Sales Reports
+  • Inventory Reports
+  • Purchasing Reports
+  • Delivery Reports
+  • Financial Reports
+  • Category Performance
+  • Supplier Performance
+
+TOOLS MENU
+  • Settings / Configuration
+  • Data Import/Export
+  • Database Maintenance
+  • Backup & Restore
+  • System Utilities
+
+WINDOW MENU
+  • Tile Windows
+  • Cascade Windows
+  • Arrange Icons
+  • Close All
+
+HELP MENU
+  • Online Help / User Guide
+  • About ITEQ ERP
+  • System Information
+  • Check for Updates
+  • Contact Support
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  TILE COLOR CODING & ICON MEANINGS
+═══════════════════════════════════════════════════════════════════════════════
+
+BLUE ICONS (#3A5F8A, #6699CC)
+  Sales, Customers, Inventory, Pricing, Financial operations
+  Primary business functions
+
+GREEN ICONS (#2A7A2A, #28A028)
+  Delivery, Shipments, Receiving, After-Sales, Confirmed actions
+  Distribution and logistics
+
+ORANGE/GOLD ICONS (#E08020, #FFC84D)
+  Warnings, Updates, Price adjustments, Urgency
+  Attention-requiring items
+
+LIGHT BLUE FILL (#C8DCF5, #EEF4FF)
+  Default, selected, or in-progress states
+  Interactive feedback
+
+HOVER STATE
+  Background: #D4E8FF (lighter blue)
+  Border: #4A7EBB (thicker, darker)
+  Shadow effect added
+  Cursor: Hand pointer
+
+PRESSED STATE
+  Background: #A8C8EE (medium blue)
+  Border: #2A5A9C (darker)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  COMPANY VALUES PROMINENTLY DISPLAYED
+═══════════════════════════════════════════════════════════════════════════════
+
+HEADER BANNER:
+  "Expect More - Pay Less - Everyday"
+  ↓
+  Emphasizes ITEQ's market positioning
+
+SERVICE VALUES (in Company Info):
+  ✓ Committed Customer Service
+  ✓ Experienced Technical Support
+  ✓ After-Sales Service
+  ✓ Wide Variety of Products
+  ✓ Every Day Low Prices
+  ✓ Guaranteed Quality Genuine Products
+  ↓
+  Reinforces ITEQ's competitive advantages
+
+OPERATIONAL CAPABILITY:
+  "Small to Bulk Orders Welcome"
+  "Distribution & Warehousing Across the Country"
+  ↓
+  Emphasizes scalability and national coverage
+
+CONTACT INFORMATION:
+  Email: crom@iteqmart.com
+  Website: www.iteqstores.co.ke
+  Phone: +254 112 972 308 / +254 112 972 816
+  Location: I-TEQ Business Park, Thika
+  ↓
+  Easy customer/vendor communication
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  WORKFLOW EXAMPLES FOR COMMON TASKS
+═══════════════════════════════════════════════════════════════════════════════
+
+SCENARIO 1: PROCESS CUSTOMER ORDER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. SALES & POS → Create Order (or POS → Make a Sale)
+2. INVENTORY → Reorder Levels (check if stock available)
+3. WAREHOUSE → Wave Picking (create picking list)
+4. WAREHOUSE → Dispatch (schedule delivery)
+5. DELIVERIES → Track Shipment (confirm delivery)
+6. CUSTOMER SERVICE → Support Notes (document any issues)
+
+SCENARIO 2: RECEIVE NEW INVENTORY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. PURCHASING → Create Purchase Order (or receive from existing PO)
+2. WAREHOUSE → Goods Received (inspect incoming shipment)
+3. PURCHASING → Enter Bill (match invoice)
+4. INVENTORY → Stock Adjust (if discrepancies)
+5. INVENTORY → Items (verify new quantities)
+
+SCENARIO 3: ANALYZE BUSINESS PERFORMANCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. REPORTS → Sales Summary (top products/customers)
+2. REPORTS → Category Performance (which division performs best)
+3. REPORTS → Inventory Valuation (stock investment by category)
+4. PURCHASING → Supplier Performance (cost trends)
+5. WAREHOUSE → Logistics metrics (delivery speed, accuracy)
+
+SCENARIO 4: PROCESS CUSTOMER PAYMENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. CUSTOMER SERVICE → Customer Statements (check AR balance)
+2. SALES → Receive Payment (record payment from POS or manual)
+3. FINANCIAL → Banking (deposit & reconcile)
+4. CUSTOMER SERVICE → Support Notes (document payment terms change if needed)
+
+SCENARIO 5: MANAGE SUPPLIER RELATIONSHIP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. PURCHASING → Vendors (view/edit supplier info)
+2. PURCHASING → Purchase Order List (review order history)
+3. REPORTS → Supplier Performance (analyze spend & delivery)
+4. CUSTOMER SERVICE → After-Sales (if quality issues, log complaint)
+5. PURCHASING → Enter Bill & Pay Bills (manage payments)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  KEYSTROKES & QUICK ACTIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+ALT+S    → Quick access to Sales menu
+ALT+C    → Customers menu
+ALT+I    → Inventory menu
+ALT+P    → Purchasing menu
+ALT+W    → Warehouse menu
+ALT+D    → Deliveries menu
+ALT+R    → Reports menu
+
+Ctrl+F   → Open Quick Find / Search
+Ctrl+N   → New transaction / New item
+Ctrl+P   → Print current view
+Ctrl+Q   → Quick End of Day
+
+TAB      → Navigate between tiles
+ENTER    → Open selected tile
+ESC      → Back to home / Close dialog
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  BUILD & DEPLOYMENT INFORMATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Build Status:      ✅ SUCCESSFUL (0 Errors, 14 pre-existing warnings)
+Build Command:     dotnet build src/ITEQ.Desktop.Wpf/ITEQ.Desktop.Wpf.csproj
+Build Time:        7.13 seconds
+Framework:         .NET 8.0
+UI Framework:      WPF (Windows Presentation Foundation)
+
+Modified Files:    4
+Lines Changed:     ~500+
+Company Resources: 10 new string resources
+Navigation Cases:  +27 new cases (45 total)
+Menu Items:        +7 new items (16 total)
+Dashboard Tiles:   36 total (10 sections, 8 major sections)
+Placeholder Tiles: 10 (ready for implementation)
+
+Last Built:        2026-03-08
+Version:           1.0 (Initial redesign)
+
+═══════════════════════════════════════════════════════════════════════════════

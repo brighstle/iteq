@@ -1,0 +1,34 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using ITEQ.Client.Common;
+using ITEQ.Desktop.Wpf.ViewModels;
+
+namespace ITEQ.Desktop.Wpf.Views
+{
+    public partial class PosView : UserControl
+    {
+        public PosView()
+        {
+            InitializeComponent();
+            var api = new ApiClient();
+            var token = AuthTokenStore.LoadToken();
+            if (!string.IsNullOrWhiteSpace(token))
+                api.SetToken(token);
+            DataContext = new PosViewModel(api);
+        }
+
+        private void IWantTo_Click(object s, RoutedEventArgs e) { }
+        private void IWantToArrow_Click(object s, RoutedEventArgs e) { }
+        private void FindReceipt_Click(object s, RoutedEventArgs e) { }
+        private void SwitchView_Click(object s, RoutedEventArgs e) { }
+        private void ScanBox_KeyDown(object s, KeyEventArgs e) { }
+        private void FindItems_Click(object s, RoutedEventArgs e) { }
+        private void Product_DoubleClick(object s, MouseButtonEventArgs e) { }
+        private void FindCustomer_Click(object s, RoutedEventArgs e) { }
+        private void Ship_Click(object s, RoutedEventArgs e) { }
+        private void HoldReceipt_Click(object s, RoutedEventArgs e) { }
+        private void SaveAndPrint_Click(object s, RoutedEventArgs e) { }
+        private void SaveOnly_Click(object s, RoutedEventArgs e) { }
+    }
+}

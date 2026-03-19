@@ -1,0 +1,81 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using ITEQ.Client.Common;
+
+namespace ITEQ.Desktop.Wpf.Views
+{
+    public partial class BankingView : UserControl
+    {
+        private readonly ApiClient _api;
+        private List<TransactionRow> _rows = new();
+
+        public BankingView()
+        {
+            InitializeComponent();
+            _api = new ApiClient();
+            var token = AuthTokenStore.LoadToken();
+            if (token != null) _api.SetToken(token);
+            Loaded += async (_, _) => await LoadAsync();
+        }
+
+        private async Task LoadAsync()
+        {
+            try
+            {
+                var resp = await _api.GetAsync("api/erp/payments");
+                if (resp.IsSuccessStatusCode)
+                {
+                    var json = await resp.Content.ReadAsStringAsync();
+                    var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                    var payments = JsonSerializer.Deserialize<List<PaymentDto>>(json, opts) ?? new();
+                    _rows = payments.Select(p => new TransactionRow
+                    {
+                        Date = p.Date,
+                        Reference = p.Id.ToString().Substring(0, 8).ToUpper(),
+                        Type = "Payment",
+                        Description = "Payment received",
+                        Debit = 0m,
+                        Credit = p.Amount,
+                        Account = "Accounts Receivable"
+                    }).ToList();
+                }
+            }
+            catch { }
+        }
+
+        private void ManualEntry_Click(object s, RoutedEventArgs e)
+            => MessageBox.Show("Manual entry — coming soon.", "Banking", MessageBoxButton.OK, MessageBoxImage.Information);
+
+        private void Reconcile_Click(object s, RoutedEventArgs e)
+            => MessageBox.Show("Reconciliation — coming soon.", "Banking", MessageBoxButton.OK, MessageBoxImage.Information);
+
+        private void Export_Click(object s, RoutedEventArgs e)
+            => MessageBox.Show("Export — coming soon.", "Banking", MessageBoxButton.OK, MessageBoxImage.Information);
+
+        private void Refresh_Click(object s, RoutedEventArgs e) => _ = LoadAsync();
+
+        private class TransactionRow
+        {
+            public DateTime Date { get; set; }
+            public string Reference { get; set; } = string.Empty;
+            public string Type { get; set; } = string.Empty;
+            public string Description { get; set; } = string.Empty;
+            public decimal Debit { get; set; }
+            public decimal Credit { get; set; }
+            public string Account { get; set; } = string.Empty;
+        }
+
+        private class PaymentDto
+        {
+            public Guid Id { get; set; }
+            public Guid InvoiceId { get; set; }
+            public DateTime Date { get; set; }
+            public decimal Amount { get; set; }
+        }
+    }
+}

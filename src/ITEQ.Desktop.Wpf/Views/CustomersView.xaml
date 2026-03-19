@@ -1,0 +1,64 @@
+<UserControl x:Class="ITEQ.Desktop.Wpf.Views.CustomersView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="Auto" Width="Auto">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Padding="16">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#1A3A52" Offset="0"/>
+                    <GradientStop Color="#2C5F7C" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel>
+                <TextBlock Text="👥 Customers" FontSize="22" FontWeight="Bold" Foreground="White"/>
+                <TextBlock x:Name="StatusText" Text="Ready" FontSize="12" Foreground="#AACCEE" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Toolbar -->
+        <Border Grid.Row="1" Background="#F5F5F5" Padding="8" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="➕ Add Customer" Click="Add_Click" Padding="12,6" Margin="4" Background="#27AE60" Foreground="White" FontWeight="SemiBold" Cursor="Hand"/>
+                <Button Content="✏️ Edit" Click="Edit_Click" Padding="12,6" Margin="4" Background="#0066CC" Foreground="White" FontWeight="SemiBold" Cursor="Hand"/>
+                <Button Content="🗑️ Delete" Click="Delete_Click" Padding="12,6" Margin="4" Background="#FF6B6B" Foreground="White" FontWeight="SemiBold" Cursor="Hand"/>
+                <Button Content="🔄 Refresh" Click="Refresh_Click" Padding="12,6" Margin="4" Background="#1A3A52" Foreground="White" FontWeight="SemiBold" Cursor="Hand"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Data Grid -->
+        <DataGrid Grid.Row="2" x:Name="CustomersGrid" AutoGenerateColumns="False" Margin="8"
+                  IsReadOnly="True" SelectionMode="Single" RowHeight="32"
+                  AlternatingRowBackground="#F8F8FF" GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="#E8E8E8" BorderBrush="#D0D0D0" BorderThickness="1">
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#1A3A52"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Padding" Value="8,6"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" MinWidth="150"/>
+                <DataGridTextColumn Header="Phone" Binding="{Binding Phone}" Width="120"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="180"/>
+                <DataGridTextColumn Header="Address" Binding="{Binding Address}" Width="150"/>
+                <DataGridTextColumn Header="Balance" Binding="{Binding Balance, StringFormat='KES {0:N2}'}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Footer / Status Bar -->
+        <Border Grid.Row="3" Background="#1A3A52" Padding="10">
+            <TextBlock x:Name="FooterText" Text="0 customer(s)" FontSize="12" Foreground="#AACCEE"/>
+        </Border>
+    </Grid>
+</UserControl>

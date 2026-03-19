@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ITEQ.Accounting.Infrastructure\ITEQ.Accounting.Infrastructure.csproj" />
+    <ProjectReference Include="..\ITEQ.Accounting.Domain\ITEQ.Accounting.Domain.csproj" />
+    <ProjectReference Include="..\ITEQ.Shared\ITEQ.Shared.csproj" />
+  </ItemGroup>
+</Project>

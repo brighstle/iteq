@@ -1,0 +1,128 @@
+<Window x:Class="ITEQ.Desktop.Wpf.Views.LoginView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="I-TEQ Solutions Ltd" Height="500" Width="420"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        FontFamily="Segoe UI">
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="180"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== BRAND HEADER ===== -->
+        <Border Grid.Row="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#1A3A8C" Offset="0"/>
+                    <GradientStop Color="#2456C0" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+
+                <!-- I-TEQ Badge Logo (red badge shape) -->
+                <Border HorizontalAlignment="Center" Margin="0,0,0,10">
+                    <Border Background="#CC1111" CornerRadius="6" Padding="0"
+                            BorderBrush="#880000" BorderThickness="3">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.4"/>
+                        </Border.Effect>
+                        <Grid Width="140" Height="48">
+                            <!-- Decorative lines left -->
+                            <StackPanel Orientation="Vertical" HorizontalAlignment="Left"
+                                        Margin="8,0,0,0" VerticalAlignment="Center">
+                                <Rectangle Width="16" Height="2" Fill="White" Opacity="0.7" Margin="0,2"/>
+                                <Rectangle Width="16" Height="2" Fill="White" Opacity="0.7" Margin="0,2"/>
+                                <Rectangle Width="16" Height="2" Fill="White" Opacity="0.7" Margin="0,2"/>
+                            </StackPanel>
+                            <!-- I-TEQ Text -->
+                            <TextBlock Text="I-TEQ" FontSize="22" FontWeight="Black"
+                                       Foreground="White" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" FontFamily="Arial Black"/>
+                            <!-- Decorative lines right -->
+                            <StackPanel Orientation="Vertical" HorizontalAlignment="Right"
+                                        Margin="0,0,8,0" VerticalAlignment="Center">
+                                <Rectangle Width="16" Height="2" Fill="White" Opacity="0.7" Margin="0,2"/>
+                                <Rectangle Width="16" Height="2" Fill="White" Opacity="0.7" Margin="0,2"/>
+                                <Rectangle Width="16" Height="2" Fill="White" Opacity="0.7" Margin="0,2"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Border>
+
+                <TextBlock Text="Solutions Ltd" FontSize="13" Foreground="#DDDDFF"
+                           HorizontalAlignment="Center" FontWeight="SemiBold" Margin="0,0,0,10"/>
+
+                <!-- Tagline -->
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock FontSize="11" Foreground="#AACCFF" HorizontalAlignment="Center">
+                        <Run Text="&#x2713; Expect More  "/>
+                        <Run Text="&#x2713; Pay Less  "/>
+                        <Run Text="&#x2713; Everyday"/>
+                    </TextBlock>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ===== LOGIN FORM ===== -->
+        <Border Grid.Row="1" Padding="28,14">
+            <StackPanel>
+                <TextBlock Text="Sign In to Your Account" FontSize="14" FontWeight="SemiBold"
+                           Foreground="#1A3A8C" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Username" FontSize="11" Foreground="#555555" Margin="0,0,0,3"/>
+                <TextBox x:Name="UsernameBox"
+                         Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                         Height="34" FontSize="12" Padding="9,6"
+                         BorderBrush="#CCCCCC" BorderThickness="1"/>
+
+                <TextBlock Text="Password" FontSize="11" Foreground="#555555" Margin="0,10,0,3"/>
+                <PasswordBox x:Name="PasswordBox" Height="34" FontSize="12" Padding="9,6"
+                             BorderBrush="#CCCCCC" BorderThickness="1"
+                             PasswordChanged="Pwd_OnPasswordChanged"/>
+
+                <Grid Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="Test Connection"
+                            Command="{Binding TestConnectionCommand}"
+                            Height="35" FontSize="11"
+                            Background="#F0F0F0" Foreground="#333333"
+                            BorderBrush="#CCCCCC" BorderThickness="1" Cursor="Hand"/>
+                    <Button Grid.Column="2" Content="Login"
+                            Command="{Binding LoginCommand}"
+                            Height="35" Width="100" FontSize="12" FontWeight="Bold"
+                            Background="#CC1111" Foreground="White"
+                            BorderThickness="0" Cursor="Hand"/>
+                </Grid>
+
+                <TextBlock x:Name="ErrorBlock" Text="{Binding ErrorMessage}"
+                           Foreground="#CC0000" TextWrapping="Wrap"
+                           FontSize="10" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ===== FOOTER ===== -->
+        <Border Grid.Row="2" Padding="14,8">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#1A3A8C" Offset="0"/>
+                    <GradientStop Color="#2456C0" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel>
+                <TextBlock FontSize="10" Foreground="#AACCFF" HorizontalAlignment="Center">
+                    <Run Text="I-TEQ Business Park, Thika, Industrial Area, Munene"/>
+                </TextBlock>
+                <TextBlock FontSize="10" Foreground="#AACCFF" HorizontalAlignment="Center" Margin="0,2,0,0">
+                    <Run Text="+254 112 972 308  |  crom@iteqmart.com  |  www.iteqstores.co.ke"/>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Window>

@@ -1,0 +1,20 @@
+<UserControl x:Class="ITEQ.Desktop.Wpf.Views.StatementImportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="Auto" Width="Auto">
+    <Grid Margin="16">
+        <StackPanel>
+            <ComboBox ItemsSource="{Binding BankAccounts}" SelectedItem="{Binding SelectedBankAccount}" DisplayMemberPath="Name" Width="240" Margin="0,0,0,12" />
+            <Button Content="Choose CSV File" Command="{Binding ChooseFileCommand}" Width="140" Margin="0,0,0,12" />
+            <Button Content="Upload/Import" Command="{Binding ImportCommand}" Width="140" Margin="0,0,0,12" />
+            <DataGrid ItemsSource="{Binding ImportedLines}" AutoGenerateColumns="False" Height="220">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Date" Binding="{Binding Date}" />
+                    <DataGridTextColumn Header="Amount" Binding="{Binding Amount}" />
+                    <DataGridTextColumn Header="Reference" Binding="{Binding Reference}" />
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</UserControl>

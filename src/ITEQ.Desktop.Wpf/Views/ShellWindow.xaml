@@ -1,0 +1,36 @@
+<Window x:Class="ITEQ.Desktop.Wpf.Views.ShellWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ITEQ Desktop" Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- Top Menu -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Home" Command="{Binding NavigateHomeCommand}" />
+            <MenuItem Header="Customers" Command="{Binding NavigateCustomersCommand}" />
+            <MenuItem Header="Vendors" Command="{Binding NavigateVendorsCommand}" />
+            <MenuItem Header="Banking" Command="{Binding NavigateBankingCommand}" />
+            <MenuItem Header="Employees" Command="{Binding NavigateEmployeesCommand}" />
+            <MenuItem Header="Reports" Command="{Binding NavigateReportsCommand}" />
+            <MenuItem Header="Admin" Command="{Binding NavigateAdminCommand}" />
+        </Menu>
+        <!-- Left Navigation -->
+        <StackPanel DockPanel.Dock="Left" Width="180" Background="#F5F5F5">
+            <ItemsControl ItemsSource="{Binding LeftNavItems}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Content="{Binding Label}" Command="{Binding Command}" Margin="8" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+        <!-- Main Content -->
+        <ContentControl Content="{Binding CurrentView}" />
+        <!-- Status Bar -->
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem Content="{Binding LoggedInUser}" />
+            <StatusBarItem Content="{Binding ApiBaseUrl}" />
+            <StatusBarItem Content="{Binding CurrentCompany}" />
+        </StatusBar>
+    </DockPanel>
+</Window>

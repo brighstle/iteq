@@ -1,0 +1,787 @@
+<UserControl x:Class="ITEQ.Desktop.Wpf.Views.HomeDashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:ITEQ.Desktop.Wpf.Controls"
+             Height="Auto" Width="Auto" Background="#E4E0D6" FontFamily="Segoe UI">
+    <UserControl.Resources>
+        <Style x:Key="SectionLabelStyle" TargetType="Border">
+            <Setter Property="Background"          Value="#E4E0D6"/>
+            <Setter Property="BorderBrush"         Value="#BBBBBB"/>
+            <Setter Property="BorderThickness"     Value="1"/>
+            <Setter Property="CornerRadius"        Value="2"/>
+            <Setter Property="Padding"             Value="8,2"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="VerticalAlignment"   Value="Top"/>
+            <Setter Property="Margin"              Value="10,0,0,0"/>
+        </Style>
+        <Style x:Key="SectionLabelTextStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="#111111"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <StackPanel Background="#E4E0D6" Margin="10,8,10,10" MinWidth="700">
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 COMPANY INFO BANNER
+            ═══════════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,12">
+                <Border Background="#0F3A70" BorderBrush="#092450" BorderThickness="1"
+                        CornerRadius="3" Padding="14,10,14,10">
+                    <StackPanel>
+                        <TextBlock Text="Expect More - Pay Less - Everyday"
+                                   FontSize="13" FontWeight="Bold" Foreground="#FFC84D"
+                                   RenderOptions.ClearTypeHint="Enabled"/>
+                        <TextBlock Text="I-TEQ Solutions Ltd • Committed to customer service, technical support, and genuine products"
+                                   FontSize="10" Foreground="#8AADD8" Margin="0,4,0,0"/>
+                        <TextBlock Text="Email: crom@iteqmart.com | Web: www.iteqstores.co.ke | Phone: +254 112 972 308 / +254 112 972 816"
+                                   FontSize="9" Foreground="#7499C8" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 KEY PERFORMANCE INDICATORS
+            ═══════════════════════════════════════════════════════════════ -->
+            <Border Background="#1A3A52" Padding="16,12" Margin="0,0,0,12" CornerRadius="3">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Margin="20,0">
+                        <TextBlock Text="Today's Revenue" FontSize="11" Foreground="#8AADD8"/>
+                        <TextBlock Text="{Binding TodayRevenue}" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                    </StackPanel>
+                    <StackPanel Margin="20,0">
+                        <TextBlock Text="Pending Orders" FontSize="11" Foreground="#8AADD8"/>
+                        <TextBlock Text="{Binding PendingOrders}" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                    </StackPanel>
+                    <StackPanel Margin="20,0">
+                        <TextBlock Text="Low Stock Items" FontSize="11" Foreground="#8AADD8"/>
+                        <TextBlock Text="{Binding LowStockItems}" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                    </StackPanel>
+                    <StackPanel Margin="20,0">
+                        <TextBlock Text="En Route Deliveries" FontSize="11" Foreground="#8AADD8"/>
+                        <TextBlock Text="{Binding EnRouteDeliveries}" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                    </StackPanel>
+                    <StackPanel Margin="20,0">
+                        <TextBlock Text="Open Tickets" FontSize="11" Foreground="#8AADD8"/>
+                        <TextBlock Text="{Binding OpenTickets}" FontSize="18" FontWeight="Bold" Foreground="White"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 SECTION 1: SALES / POINT OF SALE
+            ═══════════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,10">
+                <Border Background="White" BorderBrush="#BBBBBB" BorderThickness="1"
+                        CornerRadius="3" Padding="12,12,12,14" Margin="0,9,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:ActionTileControl TileLabel="Make a Sale" TileParam="pos"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Path Data="M3,8 L7,8 L10,22 L26,22" Stroke="#3A5F8A" StrokeThickness="2" StrokeLineJoin="Round" Fill="Transparent"/>
+                                        <Path Data="M7,8 L9,20 L27,20 L29,8 Z" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Ellipse Canvas.Left="10" Canvas.Top="23" Width="4" Height="4" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#6699CC"/>
+                                        <Ellipse Canvas.Left="22" Canvas.Top="23" Width="4" Height="4" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#6699CC"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Sales History" TileParam="saleshistory"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="6" Canvas.Top="3" Width="20" Height="26" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF" RadiusX="1.5" RadiusY="1.5"/>
+                                        <Rectangle Canvas.Left="12" Canvas.Top="0.5" Width="8" Height="5" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5" RadiusX="1" RadiusY="1"/>
+                                        <Line X1="10" Y1="12" X2="22" Y2="12" Stroke="#3A5F8A" StrokeThickness="1.2"/>
+                                        <Line X1="10" Y1="16" X2="22" Y2="16" Stroke="#3A5F8A" StrokeThickness="1.2"/>
+                                        <Path Data="M10,24 L13,21 L16,23.5 L20,19" Stroke="#28A028" StrokeThickness="1.5" Fill="Transparent" StrokeLineJoin="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Create Order" TileParam="salesorder"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Path Data="M6,2 L6,30 L26,30 L26,10 L18,2 Z" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF"/>
+                                        <Path Data="M18,2 L18,10 L26,10" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Line X1="10" Y1="8" X2="22" Y2="8" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Line X1="10" Y1="12" X2="22" Y2="12" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Line X1="10" Y1="16" X2="22" Y2="16" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Line X1="10" Y1="20" X2="19" Y2="20" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Path Data="M18,24 L21,27 L25,23" Stroke="#E08020" StrokeThickness="1.5" Fill="Transparent" StrokeLineJoin="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Create Invoice" TileParam="createorder"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Path Data="M6,2 L6,30 L26,30 L26,10 L18,2 Z" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF"/>
+                                        <Path Data="M18,2 L18,10 L26,10" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Line X1="10" Y1="12" X2="22" Y2="12" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Line X1="10" Y1="16" X2="22" Y2="16" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Line X1="10" Y1="20" X2="19" Y2="20" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Ellipse Canvas.Left="19" Canvas.Top="22" Width="8" Height="8" Fill="#27AE60"/>
+                                        <Path Data="M20,26 L21.5,28 L24,24" Stroke="White" StrokeThickness="1.2" Fill="Transparent"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Order List" TileParam="orderlist"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="5" Canvas.Top="2" Width="22" Height="28" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF" RadiusX="1.5" RadiusY="1.5"/>
+                                        <Line X1="9" Y1="10" X2="23" Y2="10" Stroke="#3A5F8A" StrokeThickness="1.2"/>
+                                        <Line X1="9" Y1="15" X2="23" Y2="15" Stroke="#3A5F8A" StrokeThickness="1.2"/>
+                                        <Line X1="9" Y1="20" X2="20" Y2="20" Stroke="#3A5F8A" StrokeThickness="1.2"/>
+                                        <Path Data="M10,24 L14,28 L22,20" Stroke="#2A7A2A" StrokeThickness="1.5" Fill="Transparent" StrokeLineJoin="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Customers" TileParam="customers"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Ellipse Canvas.Left="5" Canvas.Top="3" Width="9" Height="9" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Path Data="M2,28 C2,19 16,19 16,28" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Ellipse Canvas.Left="18" Canvas.Top="3" Width="9" Height="9" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Path Data="M16,28 C16,19 30,19 30,28" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="End of Day" TileParam="endofday"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="4" Canvas.Top="5" Width="24" Height="23" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF" RadiusX="2" RadiusY="2"/>
+                                        <Rectangle Canvas.Left="4" Canvas.Top="5" Width="24" Height="7" Stroke="Transparent" Fill="#3B6EC8" RadiusX="2" RadiusY="2"/>
+                                        <TextBlock Canvas.Left="10" Canvas.Top="14" Text="EOD" FontSize="7" FontWeight="Bold" Foreground="#3A5F8A"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource SectionLabelStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Sales &amp; Point of Sale" Style="{StaticResource SectionLabelTextStyle}"/>
+                        <TextBlock Text=" ▼" FontSize="7" Foreground="#666666" VerticalAlignment="Center" Margin="2,1,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 SECTION 2: INVENTORY MANAGEMENT
+            ═══════════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,10">
+                <Border Background="White" BorderBrush="#BBBBBB" BorderThickness="1"
+                        CornerRadius="3" Padding="12,12,12,14" Margin="0,9,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:ActionTileControl TileLabel="Items" TileParam="items"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="5" Canvas.Top="2" Width="22" Height="28" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF" RadiusX="1.5" RadiusY="1.5"/>
+                                        <Ellipse Canvas.Left="9" Canvas.Top="8.5" Width="3.5" Height="3.5" Fill="#3B6EC8"/>
+                                        <Line X1="15.5" Y1="10.5" X2="23" Y2="10.5" Stroke="#3A5F8A" StrokeThickness="1.2"/>
+                                        <Ellipse Canvas.Left="9" Canvas.Top="15.5" Width="3.5" Height="3.5" Fill="#3B6EC8"/>
+                                        <Line X1="15.5" Y1="17.5" X2="23" Y2="17.5" Stroke="#3A5F8A" StrokeThickness="1.2"/>
+                                        <Ellipse Canvas.Left="9" Canvas.Top="22.5" Width="3.5" Height="3.5" Fill="#3B6EC8"/>
+                                        <Line X1="15.5" Y1="24.5" X2="21" Y2="24.5" Stroke="#3A5F8A" StrokeThickness="1.2"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Add New Item" TileParam="additem"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="4" Canvas.Top="8" Width="20" Height="18" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF" RadiusX="1.5" RadiusY="1.5"/>
+                                        <Path Data="M8,12 L10,8 L18,8 L20,12" Stroke="#3A5F8A" StrokeThickness="1.2" Fill="#C8DCF5"/>
+                                        <Line X1="14" Y1="13" X2="14" Y2="21" Stroke="#2A7A2A" StrokeThickness="2"/>
+                                        <Line X1="10" Y1="17" X2="18" Y2="17" Stroke="#2A7A2A" StrokeThickness="2"/>
+                                        <Ellipse Canvas.Left="22" Canvas.Top="3" Width="8" Height="8" Fill="#2A7A2A"/>
+                                        <Line X1="26" Y1="5" X2="26" Y2="9" Stroke="White" StrokeThickness="1.5"/>
+                                        <Line X1="24" Y1="7" X2="28" Y2="7" Stroke="White" StrokeThickness="1.5"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Stock Adjust" TileParam="stockadjust"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="4" Canvas.Top="5" Width="24" Height="22" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF" RadiusX="2" RadiusY="2"/>
+                                        <Line X1="16" Y1="8" X2="16" Y2="24" Stroke="#3A5F8A" StrokeThickness="1.5"/>
+                                        <Path Data="M12,14 L16,18 L20,14" Stroke="#2A7A2A" StrokeThickness="1.5" Fill="Transparent" StrokeLineJoin="Round"/>
+                                        <Path Data="M12,18 L16,14 L20,18" Stroke="#E08020" StrokeThickness="1.5" Fill="Transparent" StrokeLineJoin="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Price Manager" TileParam="pricemanager"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Path Data="M4,3 L19,3 L29,16 L19,29 L4,29 L4,3 Z" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#FFF8E0"/>
+                                        <Ellipse Canvas.Left="8" Canvas.Top="8" Width="6" Height="6" Stroke="#E08020" StrokeThickness="1.5" Fill="#FFD060"/>
+                                        <Line X1="11" Y1="14" X2="21" Y2="22" Stroke="#3A5F8A" StrokeThickness="1.2"/>
+                                        <TextBlock Canvas.Left="16" Canvas.Top="16" Text="$" FontSize="8" FontWeight="Bold" Foreground="#2A7A2A"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Reorder Levels" TileParam="reorderlevels"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="4" Canvas.Top="19" Width="6" Height="9" Stroke="#3A5F8A" StrokeThickness="1.2" Fill="#6699CC"/>
+                                        <Rectangle Canvas.Left="13" Canvas.Top="11" Width="6" Height="17" Stroke="#3A5F8A" StrokeThickness="1.2" Fill="#3B6EC8"/>
+                                        <Rectangle Canvas.Left="22" Canvas.Top="15" Width="6" Height="13" Stroke="#3A5F8A" StrokeThickness="1.2" Fill="#4B8AD8"/>
+                                        <Line X1="2" Y1="29" X2="30" Y2="29" Stroke="#3A5F8A" StrokeThickness="1.8"/>
+                                        <Path Data="M5,18 L10,12 L17,16 L25,6" Stroke="#E08020" StrokeThickness="1.5" Fill="Transparent" StrokeLineJoin="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource SectionLabelStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Inventory Management" Style="{StaticResource SectionLabelTextStyle}"/>
+                        <TextBlock Text=" ▼" FontSize="7" Foreground="#666666" VerticalAlignment="Center" Margin="2,1,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 SECTION 3: PURCHASING
+            ═══════════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,10">
+                <Border Background="White" BorderBrush="#BBBBBB" BorderThickness="1"
+                        CornerRadius="3" Padding="12,12,12,14" Margin="0,9,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:ActionTileControl TileLabel="Receive Items" TileParam="receiveitems"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="4" Canvas.Top="16" Width="24" Height="13" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF" RadiusX="1" RadiusY="1"/>
+                                        <Line X1="16" Y1="3" X2="16" Y2="20" Stroke="#3A5F8A" StrokeThickness="1.8"/>
+                                        <Path Data="M10,13 L16,21 L22,13" Stroke="#2A7A2A" StrokeThickness="2" Fill="Transparent" StrokeLineJoin="Round"/>
+                                        <Line X1="10" Y1="22" X2="22" Y2="22" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Enter Bill" TileParam="enterbill"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="6" Canvas.Top="2" Width="20" Height="28" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#FFF8E0" RadiusX="1" RadiusY="1"/>
+                                        <Line X1="10" Y1="9" X2="22" Y2="9" Stroke="#3A5F8A" StrokeThickness="1.1"/>
+                                        <Line X1="10" Y1="13" X2="22" Y2="13" Stroke="#3A5F8A" StrokeThickness="1.1"/>
+                                        <Line X1="10" Y1="17" X2="22" Y2="17" Stroke="#3A5F8A" StrokeThickness="1.1"/>
+                                        <Line X1="10" Y1="21" X2="18" Y2="21" Stroke="#3A5F8A" StrokeThickness="1.1"/>
+                                        <TextBlock Canvas.Left="17" Canvas.Top="20" Text="$" FontSize="7" FontWeight="Bold" Foreground="#E08020"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Pay Bills" TileParam="paybills"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Ellipse Canvas.Left="2" Canvas.Top="8" Width="28" Height="16" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#E8F5E8"/>
+                                        <Ellipse Canvas.Left="5" Canvas.Top="11" Width="22" Height="10" Stroke="#2A7A2A" StrokeThickness="1" Fill="#C8EAC8"/>
+                                        <Ellipse Canvas.Left="5" Canvas.Top="5" Width="22" Height="10" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#F0FFF0"/>
+                                        <TextBlock Canvas.Left="13" Canvas.Top="3" Text="$" FontSize="8" FontWeight="Bold" Foreground="#2A7A2A"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Vendors" TileParam="vendors"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Ellipse Canvas.Left="7" Canvas.Top="3" Width="8" Height="8" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Path Data="M3,26 C3,17 18,17 18,26" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Ellipse Canvas.Left="17" Canvas.Top="3" Width="8" Height="8" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Path Data="M14,26 C14,17 29,17 29,26" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Ellipse Canvas.Left="22" Canvas.Top="18" Width="6" Height="6" Fill="#E08020" Stroke="#B05800" StrokeThickness="1"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource SectionLabelStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Purchasing" Style="{StaticResource SectionLabelTextStyle}"/>
+                        <TextBlock Text=" ▼" FontSize="7" Foreground="#666666" VerticalAlignment="Center" Margin="2,1,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 SECTION 4: WAREHOUSE & LOGISTICS
+            ═══════════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,10">
+                <Border Background="White" BorderBrush="#BBBBBB" BorderThickness="1"
+                        CornerRadius="3" Padding="12,12,12,14" Margin="0,9,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:ActionTileControl TileLabel="Warehouses" TileParam="warehouse"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Path Data="M6,12 L16,4 L26,12 Z" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#FFF8E0"/>
+                                        <Rectangle Canvas.Left="4" Canvas.Top="12" Width="24" Height="16" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF" RadiusX="1" RadiusY="1"/>
+                                        <Line X1="16" Y1="12" X2="16" Y2="28" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Line X1="4" Y1="18" X2="28" Y2="18" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Rectangle Canvas.Left="7" Canvas.Top="19" Width="4" Height="4" Fill="#3B6EC8"/>
+                                        <Rectangle Canvas.Left="13" Canvas.Top="19" Width="4" Height="4" Fill="#3B6EC8"/>
+                                        <Rectangle Canvas.Left="19" Canvas.Top="19" Width="4" Height="4" Fill="#3B6EC8"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Deliveries" TileParam="deliveries"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Path Data="M4,10 L4,22 Q4,26 8,26 L24,26 Q28,26 28,22 L28,12 Q28,10 26,10 L22,10 L20,5 L8,5 Q4,5 4,8 Z" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8EAC8"/>
+                                        <Ellipse Canvas.Left="9" Canvas.Top="22" Width="4" Height="4" Stroke="#3A5F8A" StrokeThickness="1" Fill="#2A7A2A"/>
+                                        <Ellipse Canvas.Left="21" Canvas.Top="22" Width="4" Height="4" Stroke="#3A5F8A" StrokeThickness="1" Fill="#2A7A2A"/>
+                                        <Path Data="M10,15 L16,10 L22,15" Stroke="#2A7A2A" StrokeThickness="1.5" Fill="Transparent" StrokeLineJoin="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Dispatch" TileParam="dispatch"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Path Data="M5,14 L5,24 Q5,28 9,28 L23,28 Q27,28 27,24 L27,14" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#E8F5E8"/>
+                                        <Path Data="M3,10 L16,3 L29,10" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Ellipse Canvas.Left="10" Canvas.Top="24" Width="3" Height="3" Stroke="#2A7A2A" StrokeThickness="1" Fill="#2A7A2A"/>
+                                        <Ellipse Canvas.Left="20" Canvas.Top="24" Width="3" Height="3" Stroke="#2A7A2A" StrokeThickness="1" Fill="#2A7A2A"/>
+                                        <Path Data="M16,16 L20,20 L16,24" Stroke="#2A7A2A" StrokeThickness="1.3" Fill="Transparent" StrokeLineJoin="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Stock Ledger" TileParam="stockledger"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="3" Canvas.Top="3" Width="26" Height="26" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF" RadiusX="1" RadiusY="1"/>
+                                        <Line X1="3" Y1="10" X2="29" Y2="10" Stroke="#CAC4B0" StrokeThickness="0.8"/>
+                                        <Line X1="3" Y1="16" X2="29" Y2="16" Stroke="#CAC4B0" StrokeThickness="0.8"/>
+                                        <Line X1="3" Y1="22" X2="29" Y2="22" Stroke="#CAC4B0" StrokeThickness="0.8"/>
+                                        <Line X1="10" Y1="3" X2="10" Y2="29" Stroke="#CAC4B0" StrokeThickness="0.8"/>
+                                        <Line X1="20" Y1="3" X2="20" Y2="29" Stroke="#CAC4B0" StrokeThickness="0.8"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Wave Picking" TileParam="wavepicking"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Path Data="M16,4 A12,12 0 0,1 28,16" Stroke="#3A5F8A" StrokeThickness="2" Fill="Transparent"/>
+                                        <Path Data="M26,10 L28,16 L22,16" Stroke="#3A5F8A" StrokeThickness="1.8" Fill="#C8DCF5"/>
+                                        <Path Data="M16,28 A12,12 0 0,1 4,16" Stroke="#3A5F8A" StrokeThickness="2" Fill="Transparent"/>
+                                        <Path Data="M6,22 L4,16 L10,16" Stroke="#3A5F8A" StrokeThickness="1.8" Fill="#C8DCF5"/>
+                                        <Rectangle Canvas.Left="12" Canvas.Top="12" Width="8" Height="8" Stroke="#3A5F8A" StrokeThickness="1.2" Fill="#EEF4FF" RadiusX="1" RadiusY="1"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource SectionLabelStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Warehouse &amp; Logistics" Style="{StaticResource SectionLabelTextStyle}"/>
+                        <TextBlock Text=" ▼" FontSize="7" Foreground="#666666" VerticalAlignment="Center" Margin="2,1,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 SECTION 5: CUSTOMER SERVICE
+            ═══════════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,10">
+                <Border Background="White" BorderBrush="#BBBBBB" BorderThickness="1"
+                        CornerRadius="3" Padding="12,12,12,14" Margin="0,9,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:ActionTileControl TileLabel="Customer Statements" TileParam="customerstatements"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Path Data="M6,2 L6,30 L26,30 L26,10 L18,2 Z" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF"/>
+                                        <Path Data="M18,2 L18,10 L26,10" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Line X1="10" Y1="16" X2="22" Y2="16" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Line X1="10" Y1="20" X2="22" Y2="20" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Line X1="10" Y1="24" X2="18" Y2="24" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="After-Sales Service" TileParam="aftersales"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Ellipse Canvas.Left="4" Canvas.Top="4" Width="24" Height="24" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#E8F5E8"/>
+                                        <Path Data="M10,16 L14,20 L22,12" Stroke="#2A7A2A" StrokeThickness="2" Fill="Transparent" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Support Notes" TileParam="supportnotes"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Path Data="M6,2 L6,28 L24,28 Q26,28 26,26 L26,8 Q26,2 22,2 Z" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#FFF8E0"/>
+                                        <Line X1="10" Y1="8" X2="22" Y2="8" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Line X1="10" Y1="13" X2="22" Y2="13" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Line X1="10" Y1="18" X2="22" Y2="18" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Line X1="10" Y1="23" X2="18" Y2="23" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource SectionLabelStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Customer Service" Style="{StaticResource SectionLabelTextStyle}"/>
+                        <TextBlock Text=" ▼" FontSize="7" Foreground="#666666" VerticalAlignment="Center" Margin="2,1,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 SECTION 6: REPORTS & ANALYSIS
+            ═══════════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,10">
+                <Border Background="White" BorderBrush="#BBBBBB" BorderThickness="1"
+                        CornerRadius="3" Padding="12,12,12,14" Margin="0,9,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:ActionTileControl TileLabel="Sales Summary" TileParam="viewreports"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="4" Canvas.Top="19" Width="6" Height="9" Stroke="#3A5F8A" StrokeThickness="1.2" Fill="#6699CC"/>
+                                        <Rectangle Canvas.Left="13" Canvas.Top="11" Width="6" Height="17" Stroke="#3A5F8A" StrokeThickness="1.2" Fill="#3B6EC8"/>
+                                        <Rectangle Canvas.Left="22" Canvas.Top="15" Width="6" Height="13" Stroke="#3A5F8A" StrokeThickness="1.2" Fill="#4B8AD8"/>
+                                        <Line X1="2" Y1="29" X2="30" Y2="29" Stroke="#3A5F8A" StrokeThickness="1.8"/>
+                                        <Path Data="M5,18 L10,12 L17,16 L25,6" Stroke="#2A7A2A" StrokeThickness="1.5" Fill="Transparent" StrokeLineJoin="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Inventory Valuation" TileParam="inventoryvaluation"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="2" Canvas.Top="6" Width="28" Height="18" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF" RadiusX="2" RadiusY="2"/>
+                                        <Rectangle Canvas.Left="2" Canvas.Top="6" Width="28" Height="5" Fill="#3B6EC8" RadiusX="2" RadiusY="2"/>
+                                        <Rectangle Canvas.Left="2" Canvas.Top="8" Width="28" Height="3" Fill="#3B6EC8"/>
+                                        <Line X1="2" Y1="16" X2="30" Y2="16" Stroke="#CAC4B0" StrokeThickness="0.8"/>
+                                        <Rectangle Canvas.Left="5" Canvas.Top="18" Width="8" Height="3" Stroke="#3A5F8A" StrokeThickness="0.8" Fill="#C8DCF5"/>
+                                        <Rectangle Canvas.Left="16" Canvas.Top="18" Width="12" Height="3" Stroke="#3A5F8A" StrokeThickness="0.8" Fill="#C8DCF5"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Category Performance" TileParam="categoryperformance"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="4" Canvas.Top="3" Width="7" Height="24" Stroke="#3A5F8A" StrokeThickness="1.2" Fill="#6699CC"/>
+                                        <Rectangle Canvas.Left="12.5" Canvas.Top="8" Width="7" Height="19" Stroke="#3A5F8A" StrokeThickness="1.2" Fill="#3B6EC8"/>
+                                        <Rectangle Canvas.Left="21" Canvas.Top="12" Width="7" Height="15" Stroke="#3A5F8A" StrokeThickness="1.2" Fill="#4B8AD8"/>
+                                        <Line X1="2" Y1="27" X2="30" Y2="27" Stroke="#3A5F8A" StrokeThickness="1.5"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Purchase Summary" TileParam="purchasesummary"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Path Data="M3,8 L7,8 L10,22 L26,22" Stroke="#3A5F8A" StrokeThickness="2" StrokeLineJoin="Round" Fill="Transparent"/>
+                                        <Path Data="M7,8 L9,20 L27,20 L29,8 Z" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Ellipse Canvas.Left="10" Canvas.Top="23" Width="4" Height="4" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#6699CC"/>
+                                        <Ellipse Canvas.Left="22" Canvas.Top="23" Width="4" Height="4" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#6699CC"/>
+                                        <TextBlock Canvas.Left="14" Canvas.Top="14" Text="$" FontSize="7" FontWeight="Bold" Foreground="#E08020"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource SectionLabelStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Reports &amp; Analysis" Style="{StaticResource SectionLabelTextStyle}"/>
+                        <TextBlock Text=" ▼" FontSize="7" Foreground="#666666" VerticalAlignment="Center" Margin="2,1,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 SECTION 7: EMPLOYEES & HR
+            ═══════════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,10">
+                <Border Background="White" BorderBrush="#BBBBBB" BorderThickness="1"
+                        CornerRadius="3" Padding="12,12,12,14" Margin="0,9,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:ActionTileControl TileLabel="Employees" TileParam="employees"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Ellipse Canvas.Left="6" Canvas.Top="2" Width="8" Height="8" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Path Data="M2,26 C2,17 16,17 16,26" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Ellipse Canvas.Left="18" Canvas.Top="2" Width="8" Height="8" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                        <Path Data="M14,26 C14,17 28,17 28,26" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#C8DCF5"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource SectionLabelStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Employees &amp; HR" Style="{StaticResource SectionLabelTextStyle}"/>
+                        <TextBlock Text=" ▼" FontSize="7" Foreground="#666666" VerticalAlignment="Center" Margin="2,1,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 SECTION 8: FINANCIAL & BANKING
+            ═══════════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,10">
+                <Border Background="White" BorderBrush="#BBBBBB" BorderThickness="1"
+                        CornerRadius="3" Padding="12,12,12,14" Margin="0,9,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:ActionTileControl TileLabel="Banking" TileParam="banking"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="2" Canvas.Top="6" Width="28" Height="18" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF" RadiusX="2" RadiusY="2"/>
+                                        <Rectangle Canvas.Left="2" Canvas.Top="6" Width="28" Height="5" Fill="#3B6EC8" RadiusX="2" RadiusY="2"/>
+                                        <Ellipse Canvas.Left="7" Canvas.Top="13" Width="6" Height="6" Stroke="#3A5F8A" StrokeThickness="1" Fill="#C8DCF5"/>
+                                        <Ellipse Canvas.Left="17" Canvas.Top="13" Width="6" Height="6" Stroke="#3A5F8A" StrokeThickness="1" Fill="#C8DCF5"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                        <Canvas Width="30" Height="78"><Line X1="2" Y1="39" X2="22" Y2="39" Stroke="#888888" StrokeThickness="1.3"/><Polygon Points="20,35 28,39 20,43" Fill="#888888"/></Canvas>
+
+                        <controls:ActionTileControl TileLabel="Bank Register" TileParam="bankregister"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Rectangle Canvas.Left="3" Canvas.Top="3" Width="26" Height="26" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF" RadiusX="1" RadiusY="1"/>
+                                        <Line X1="3" Y1="10" X2="29" Y2="10" Stroke="#CAC4B0" StrokeThickness="0.8"/>
+                                        <Line X1="3" Y1="16" X2="29" Y2="16" Stroke="#CAC4B0" StrokeThickness="0.8"/>
+                                        <Line X1="3" Y1="22" X2="29" Y2="22" Stroke="#CAC4B0" StrokeThickness="0.8"/>
+                                        <Line X1="10" Y1="3" X2="10" Y2="29" Stroke="#CAC4B0" StrokeThickness="0.8"/>
+                                        <Line X1="20" Y1="3" X2="20" Y2="29" Stroke="#CAC4B0" StrokeThickness="0.8"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource SectionLabelStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Financial &amp; Banking" Style="{StaticResource SectionLabelTextStyle}"/>
+                        <TextBlock Text=" ▼" FontSize="7" Foreground="#666666" VerticalAlignment="Center" Margin="2,1,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 SECTION 9: STORES & BRANCHES
+            ═══════════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,10">
+                <Border Background="White" BorderBrush="#BBBBBB" BorderThickness="1"
+                        CornerRadius="3" Padding="12,12,12,14" Margin="0,9,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:ActionTileControl TileLabel="Stores" TileParam="stores"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Path Data="M6,12 L16,4 L26,12 Z" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#FFF8E0"/>
+                                        <Rectangle Canvas.Left="4" Canvas.Top="12" Width="24" Height="16" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF" RadiusX="1" RadiusY="1"/>
+                                        <Line X1="16" Y1="12" X2="16" Y2="28" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Line X1="4" Y1="18" X2="28" Y2="18" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource SectionLabelStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Stores &amp; Branches" Style="{StaticResource SectionLabelTextStyle}"/>
+                        <TextBlock Text=" ▼" FontSize="7" Foreground="#666666" VerticalAlignment="Center" Margin="2,1,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 SECTION 10: ADMIN & SYSTEM
+            ═══════════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,10">
+                <Border Background="White" BorderBrush="#BBBBBB" BorderThickness="1"
+                        CornerRadius="3" Padding="12,12,12,14" Margin="0,9,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:ActionTileControl TileLabel="Admin" TileParam="admin"
+                                                    TileCommand="{Binding TileCommand}">
+                            <controls:ActionTileControl.TileIcon>
+                                <Viewbox Width="40" Height="40" Stretch="Uniform">
+                                    <Canvas Width="32" Height="32">
+                                        <Path Data="M16,4 L22,10 L22,26 L10,26 L10,10 Z" Stroke="#3A5F8A" StrokeThickness="1.5" Fill="#EEF4FF"/>
+                                        <Ellipse Canvas.Left="13" Canvas.Top="11" Width="4" Height="4" Fill="#3A5F8A"/>
+                                        <Line X1="10" Y1="18" X2="22" Y2="18" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Line X1="10" Y1="21" X2="22" Y2="21" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                        <Line X1="10" Y1="24" X2="18" Y2="24" Stroke="#3A5F8A" StrokeThickness="1"/>
+                                    </Canvas>
+                                </Viewbox>
+                            </controls:ActionTileControl.TileIcon>
+                        </controls:ActionTileControl>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource SectionLabelStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Admin &amp; System" Style="{StaticResource SectionLabelTextStyle}"/>
+                        <TextBlock Text=" ▼" FontSize="7" Foreground="#666666" VerticalAlignment="Center" Margin="2,1,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════════════
+                 SECTION 7: QUICK FIND
+            ═══════════════════════════════════════════════════════════════ -->
+            <Grid Margin="0,0,0,10">
+                <Border Background="White" BorderBrush="#BBBBBB" BorderThickness="1"
+                        CornerRadius="3" Padding="12,12,12,12" Margin="0,9,0,0">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="22"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Height="24" FontSize="12"
+                                     BorderBrush="#AAAAAA" BorderThickness="1,1,0,1"
+                                     VerticalContentAlignment="Center" Padding="6,0"
+                                     Foreground="#666666"
+                                     Background="White"/>
+                            <Border Grid.Column="1" Background="#D0CEC6"
+                                    BorderBrush="#AAAAAA" BorderThickness="0,1,1,1"
+                                    CornerRadius="0,2,2,0">
+                                <TextBlock Text="🔍" FontSize="11" Foreground="#333333"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <TextBlock Text="Universal Search: Find customers, items, orders, POs, vendors, deliveries, and more"
+                                   TextWrapping="Wrap" FontSize="10" Foreground="#555555"
+                                   Margin="0,7,0,0" LineHeight="15"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource SectionLabelStyle}">
+                    <TextBlock Text="Quick Find" Style="{StaticResource SectionLabelTextStyle}"/>
+                </Border>
+            </Grid>
+
+            <Border Height="12" Background="Transparent"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

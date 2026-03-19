@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ITEQ.Installer.Wizard</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ITEQ.Installer.Core\ITEQ.Installer.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Include LICENSE_AGREEMENT.txt in the output directory -->
+    <None Update="..\LICENSE_AGREEMENT.txt" CopyToOutputDirectory="PreserveNewest" Link="LICENSE_AGREEMENT.txt" />
+  </ItemGroup>
+</Project>

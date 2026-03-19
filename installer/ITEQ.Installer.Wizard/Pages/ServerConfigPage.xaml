@@ -1,0 +1,31 @@
+<Page x:Class="ITEQ.Installer.Wizard.Pages.ServerConfigPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Server Configuration">
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="Server Mode" FontSize="18" Margin="0,0,0,10" />
+            <RadioButton Name="SingleModeRadio" Content="Only this computer (server + client)" GroupName="ServerMode" Margin="0,0,0,5" />
+            <RadioButton Name="MultiModeRadio" Content="Two or more computers (server only)" GroupName="ServerMode" Margin="0,0,0,15" />
+            <TextBlock Text="PostgreSQL Configuration" FontSize="16" Margin="0,0,0,10" />
+            <RadioButton Name="ExistingPgRadio" Content="Connect to existing PostgreSQL" GroupName="PgMode" Margin="0,0,0,5" />
+            <RadioButton Name="InstallPgRadio" Content="Install PostgreSQL (placeholder)" GroupName="PgMode" Margin="0,0,0,15" />
+            <StackPanel Name="PgConfigPanel" Visibility="Collapsed">
+                <TextBlock Text="Host:" FontSize="12" Margin="0,0,0,2" />
+                <TextBox Name="PgHostBox" Width="200" Text="localhost" Margin="0,0,0,5" />
+                <TextBlock Text="Port:" FontSize="12" Margin="0,0,0,2" />
+                <TextBox Name="PgPortBox" Width="200" Text="5432" Margin="0,0,0,5" />
+                <TextBlock Text="Database:" FontSize="12" Margin="0,0,0,2" />
+                <TextBox Name="PgDbBox" Width="200" Text="iteqdb" Margin="0,0,0,5" />
+                <TextBlock Text="Username:" FontSize="12" Margin="0,0,0,2" />
+                <TextBox Name="PgUserBox" Width="200" Text="postgres" Margin="0,0,0,5" />
+                <TextBlock Text="Password:" FontSize="12" Margin="0,0,0,2" />
+                <PasswordBox Name="PgPassBox" Width="200" Margin="0,0,0,15" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,0">
+                <Button Content="Back" Width="110" Click="Back_Click" Margin="0,0,10,0" />
+                <Button Content="Next" Width="110" Click="Next_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>

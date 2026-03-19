@@ -1,0 +1,6 @@
+SALE_ERR|
+{
+  "error": "Insufficient payment amount",
+  "expected": 406.000,
+  "received": 350.0
+}

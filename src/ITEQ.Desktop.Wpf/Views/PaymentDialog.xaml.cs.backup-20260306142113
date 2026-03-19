@@ -1,0 +1,65 @@
+using System.Windows;
+
+namespace ITEQ.Desktop.Wpf.Views
+{
+    public partial class PaymentDialog : Window
+    {
+        private readonly decimal _total;
+
+        public string PaymentMethod { get; private set; } = "CASH";
+        public decimal AmountPaid { get; private set; }
+        public string Reference { get; private set; } = "";
+
+        public PaymentDialog(decimal total)
+        {
+            InitializeComponent();
+            _total = total;
+            TotalText.Text = $"KES {total:N2}";
+            AmountPaidBox.Text = total.ToString("N2");
+            AmountPaid = total;
+        }
+
+        private void PayMethod_Checked(object sender, RoutedEventArgs e)
+        {
+            if (ReferencePanel == null) return;
+            bool needsRef = CardRadio.IsChecked == true || MpesaRadio.IsChecked == true;
+            ReferencePanel.Visibility = needsRef ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void Amount_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            if (decimal.TryParse(AmountPaidBox.Text, out var amt))
+                AmountPaid = amt;
+        }
+
+        private void Pay_Click(object sender, RoutedEventArgs e)
+        {
+            if (!decimal.TryParse(AmountPaidBox.Text, out var amt) || amt <= 0)
+            {
+                MessageBox.Show("Please enter a valid amount.", "Invalid Amount",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (CashRadio.IsChecked == true && amt < _total)
+            {
+                MessageBox.Show(
+                    $"Amount paid (KES {amt:N2}) is less than total (KES {_total:N2}).",
+                    "Insufficient Payment", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            AmountPaid = amt;
+            PaymentMethod = CashRadio.IsChecked == true ? "CASH"
+                          : CardRadio.IsChecked == true ? "CARD"
+                          : "MPESA";
+            Reference = ReferenceBox?.Text ?? "";
+            DialogResult = true;
+        }
+
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            DialogResult = false;
+        }
+    }
+}

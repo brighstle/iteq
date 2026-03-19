@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ITEQ Solution Ltd POS - Module Workflows Summary</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #fafafa; margin: 0; padding: 0; }
+        .container { max-width: 900px; margin: 40px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #ccc; padding: 32px; }
+        h1, h2, h3 { color: #2a3a4a; }
+        ul, ol { margin-left: 24px; }
+        .module { margin-bottom: 32px; }
+        .workflow { background: #f5f7fa; border-left: 4px solid #4a90e2; padding: 16px; margin-bottom: 16px; }
+        .summary { background: #e8f5e9; border-left: 4px solid #43a047; padding: 16px; margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>ITEQ Solution Ltd POS: Module Workflows Summary</h1>
+
+    <div class="module">
+        <h2>1. Point of Sale (POS) Workflow</h2>
+        <div class="workflow">
+            <ul>
+                <li><b>Start Shift:</b> Cashier logs in, opens shift via <code>/pos/shifts/open</code>.</li>
+                <li><b>Sale Process:</b>
+                    <ul>
+                        <li>New sale initiated in WPF NewSaleView.</li>
+                        <li>Products scanned/selected, cart built.</li>
+                        <li>Payments processed (cash, card, etc.).</li>
+                        <li>Sale posted atomically to inventory and accounting.</li>
+                        <li>Receipt generated, sale saved via <code>/pos/sales</code>.</li>
+                    </ul>
+                </li>
+                <li><b>End Shift:</b> Cashier closes shift, Z report generated via <code>/pos/shifts/close</code> and <code>/pos/reports/z</code>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="module">
+        <h2>2. Warehouse Management System (WMS) Workflow</h2>
+        <div class="workflow">
+            <ul>
+                <li><b>Goods Receipt:</b> Warehouse staff receives stock, records in system.</li>
+                <li><b>Inventory Update:</b> Stock added to bins, serials/lots tracked.</li>
+                <li><b>Wave Picking:</b> Orders grouped, wave created, bins reserved.</li>
+                <li><b>Pick/Pack/Dispatch:</b> Staff picks items, packs, dispatches, updates inventory and triggers accounting posting.</li>
+                <li><b>Stock Adjustment:</b> Manual or automated adjustments, all changes logged and posted atomically.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="module">
+        <h2>3. Accounting Workflow</h2>
+        <div class="workflow">
+            <ul>
+                <li><b>Chart of Accounts Setup:</b> Admin creates accounts via <code>/api/accounting/coa</code>.</li>
+                <li><b>GL Journal Posting:</b> All financial events (sales, purchases, payroll, loans) posted to GL via <code>/api/accounting/journals</code>.</li>
+                <li><b>Reversal/Audit:</b> Journals can be reversed, all actions audited.</li>
+                <li><b>Period Management:</b> Fiscal periods opened/closed, trial balance and ledger reports generated.</li>
+                <li><b>Posting Profiles:</b> Event-driven mapping for integration (WMS, POS, Payroll, Loans).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="module">
+        <h2>4. Admin Workflow</h2>
+        <div class="workflow">
+            <ul>
+                <li><b>User Management:</b> Admin creates users, assigns roles and permissions.</li>
+                <li><b>Settings:</b> System settings and custom fields configured.</li>
+                <li><b>Audit:</b> All admin actions logged for compliance.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="module">
+        <h2>5. Payroll Workflow</h2>
+        <div class="workflow">
+            <ul>
+                <li><b>Employee Management:</b> HR adds employees in EmployeesView.</li>
+                <li><b>Payroll Processing:</b> Salaries calculated, payslips generated.</li>
+                <li><b>Posting:</b> Payroll posted to accounting, GL updated.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="module">
+        <h2>6. Loans Workflow</h2>
+        <div class="workflow">
+            <ul>
+                <li><b>Application:</b> User applies for loan, request reviewed.</li>
+                <li><b>Approval/Disbursement:</b> Loan approved, funds disbursed.</li>
+                <li><b>Repayment:</b> Repayment tracked, accounting updated.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="module">
+        <h2>7. AR/AP Workflow</h2>
+        <div class="workflow">
+            <ul>
+                <li><b>Customer/Supplier Management:</b> Customers and suppliers managed via ERP endpoints.</li>
+                <li><b>Invoice/Bill Creation:</b> Sales invoices and purchase bills created.</li>
+                <li><b>Payment/Receipt:</b> Payments received, bills paid, all posted to GL.</li>
+                <li><b>Reporting:</b> Aging, trial balance, and ledger reports available.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="module">
+        <h2>8. WPF Shell Workflow</h2>
+        <div class="workflow">
+            <ul>
+                <li><b>Login:</b> User authenticates, session started.</li>
+                <li><b>Navigation:</b> ShellView provides access to Home, Customers, Vendors, Employees, Banking, Inventory/WMS, Reports, Admin.</li>
+                <li><b>Dashboard:</b> HomeDashboardView offers quick links to key workflows (Create Invoice, Receive Payment, Enter Bill, Pay Bill, Stock Count, Create Wave, Pick, Pack, Dispatch, Trial Balance).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="module">
+        <h2>9. Integration & Transaction Safety</h2>
+        <div class="workflow">
+            <ul>
+                <li><b>Atomic Commit:</b> All operations (sales, inventory, payroll, loans) are posted atomically to GL and inventory.</li>
+                <li><b>Outbox Pattern:</b> Ensures reliable external integration.</li>
+                <li><b>Audit Trail:</b> Every workflow step is logged.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="module summary">
+        <h2>10. Test & Validation Workflow</h2>
+        <ul>
+            <li><b>Build & Test:</b> Solution builds and tests run automatically.</li>
+            <li><b>Coverage:</b> Automated tests validate atomic posting, duplicate prevention, audit, bin freeze, VAT, loan math, etc.</li>
+        </ul>
+    </div>
+
+    <div class="summary">
+        <h2>Summary</h2>
+        <p>ITEQ Solution Ltd POS provides robust, end-to-end workflows for all business modules, ensuring transaction safety, auditability, and seamless integration between POS, WMS, Accounting, Payroll, Loans, Admin, and AR/AP. The WPF shell and API endpoints deliver a unified, efficient user experience.</p>
+    </div>
+</div>
+</body>
+</html>

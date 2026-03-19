@@ -1,0 +1,29 @@
+<UserControl x:Class="ITEQ.Desktop.Wpf.Views.WavePickingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="Auto" Width="Auto">
+    <Grid Margin="16">
+        <StackPanel>
+            <TextBlock Text="Wave Picking (Consolidated Pick List)" FontWeight="Bold" FontSize="16" Margin="0,0,0,12" />
+            <Button Content="Create Wave" Command="{Binding CreateWaveCommand}" Width="120" Margin="0,0,0,12" />
+            <DataGrid ItemsSource="{Binding Waves}" SelectedItem="{Binding SelectedWave}" AutoGenerateColumns="False" Height="180" Margin="0,0,0,12">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Wave No" Binding="{Binding WaveNo}" />
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" />
+                    <DataGridTextColumn Header="Created At" Binding="{Binding CreatedAt}" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <Button Content="Release Wave" Command="{Binding ReleaseWaveCommand}" Width="120" Margin="0,0,0,12" />
+            <TextBlock Text="Pick List:" FontWeight="Bold" Margin="0,12,0,4" />
+            <DataGrid ItemsSource="{Binding PickList}" AutoGenerateColumns="False" Height="180">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Product" Binding="{Binding Sku}" />
+                    <DataGridTextColumn Header="Required Qty" Binding="{Binding RequiredQty}" />
+                    <DataGridTextColumn Header="Picked Qty" Binding="{Binding PickedQty}" />
+                    <DataGridTextColumn Header="Preferred Bin" Binding="{Binding PreferredBinId}" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <Button Content="Confirm Pick" Command="{Binding ConfirmPickCommand}" Width="120" Margin="0,12,0,0" />
+        </StackPanel>
+    </Grid>
+</UserControl>

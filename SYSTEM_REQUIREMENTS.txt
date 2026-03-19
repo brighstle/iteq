@@ -1,0 +1,287 @@
+================================================================================
+ITEQ ENTERPRISE SYSTEM - SYSTEM REQUIREMENTS
+================================================================================
+
+Version: 2026.03 (March 2026)
+Date: 2026-03-16
+
+================================================================================
+HARDWARE REQUIREMENTS (MINIMUM)
+================================================================================
+
+Processor:
+  - Intel Core i5 (6th gen) or AMD Ryzen 5
+  - Dual-core minimum, Quad-core recommended
+  - 2.0 GHz or faster
+
+Memory (RAM):
+  - Minimum: 4 GB
+  - Recommended: 8 GB or higher
+
+Storage:
+  - Desktop Application: 300 MB
+  - Server Components: 500 MB
+  - Database (PostgreSQL): 1-5 GB (depending on data volume)
+  - Total Available: 2-10 GB recommended
+
+Display:
+  - Minimum Resolution: 1024 x 768
+  - Recommended Resolution: 1920 x 1080 or higher
+  - Color Depth: 32-bit
+
+Network:
+  - Ethernet or WiFi connectivity
+  - Minimum Speed: 1 Mbps
+  - For optimal performance: 10 Mbps or faster
+
+================================================================================
+OPERATING SYSTEM REQUIREMENTS
+================================================================================
+
+Primary (Supported):
+  - Windows 10 (Build 22000 or later) - 64-bit
+  - Windows 11 (all versions) - 64-bit
+  - Windows Server 2019 R2 - 64-bit
+  - Windows Server 2022 - 64-bit
+
+Not Supported:
+  - Windows 7, 8, 8.1 (End of Life)
+  - 32-bit Windows versions
+  - Non-Windows operating systems (Linux, macOS, etc.)
+  - Virtual machines without adequate resource allocation
+
+================================================================================
+SOFTWARE REQUIREMENTS (MUST BE INSTALLED)
+================================================================================
+
+Mandatory:
+  □ .NET 8.0 Runtime (Windows Desktop Runtime)
+    - OR .NET 8.0 SDK (for developers)
+    - Version: 8.0.0 or later
+    - Download: https://dotnet.microsoft.com/download/dotnet/8.0
+    - Note: Self-contained bundles include runtime; optional if bundled installer is used
+
+  □ PostgreSQL Database Server
+    - Version: 13.0 or later (13, 14, 15, 16 all supported)
+    - Can be local (same computer) or remote
+    - Default Port: 5432
+    - Minimum: 1 GB disk space for database files
+    - Download: https://www.postgresql.org/download/windows/
+
+Optional But Recommended:
+  □ pgAdmin 4 (PostgreSQL GUI Management)
+    - Version: 4.x or later
+    - Purpose: Database administration and troubleshooting
+    - Download: https://www.pgadmin.org/download/pgadmin-4-windows/
+
+  □ Visual C++ Redistributable (2022 or later)
+    - Some components may require this
+    - Download: https://support.microsoft.com/en-us/help/2977003
+
+================================================================================
+NETWORK & CONNECTIVITY REQUIREMENTS
+================================================================================
+
+Internal Network:
+  - Desktop application connects to Server via local network or localhost
+  - Recommended connection type: Ethernet (more stable than WiFi)
+  - If remote: Ensure server is accessible on the network
+
+Port Requirements:
+  - Port 5401: ITEQ Server API (default)
+  - Port 5432: PostgreSQL Database (default)
+  - Port 443: HTTPS (if using SSL certificates)
+  - Port 3389: Remote Desktop (optional, for remote administration)
+
+Firewall Configuration:
+  - Allow TCP traffic on port 5401 (for API communication)
+  - Allow TCP traffic on port 5432 (for database access)
+  - Configure Windows Firewall to permit ITEQ applications
+
+DNS Requirements:
+  - If using DNS names instead of IP addresses, ensure proper resolution
+  - Test with: ping <server-hostname>
+
+================================================================================
+DATABASE REQUIREMENTS
+================================================================================
+
+PostgreSQL Installation:
+  - Version: 13+ (13, 14, 15, 16 tested)
+  - Encoding: UTF-8 (must be set during installation)
+  - Locale: C or en_US (recommended)
+  - Default superuser: postgres
+  - Default password: Set during PostgreSQL installation
+
+Database Creation:
+  - Database name: iteqdb
+  - Owner: postgres (or dedicated user)
+  - Character set: UTF8
+  - Connection limit: Minimum 20 connections
+
+Authentication:
+  - Support both MD5 and SCRAM-SHA-256 authentication
+  - Username: postgres (default superuser)
+  - Password: As configured during installation
+
+Access:
+  - Local access: Allowed (127.0.0.1)
+  - Remote access: Optional (requires network configuration)
+
+================================================================================
+PERMISSIONS & PRIVILEGES
+================================================================================
+
+Installation:
+  - Administrator rights required on target Windows computer
+  - User Account Control (UAC) may prompt during installation
+
+Execution:
+  - Local System service (if running as Windows Service)
+  - OR Standard user (if running as console application)
+  - Desktop application: Standard user permissions sufficient
+
+Database Access:
+  - PostgreSQL superuser (postgres) for initial setup
+  - Application user: postgres or dedicated account with necessary privileges
+
+File System:
+  - C:\Program Files\ITEQ\ (write access required)
+  - C:\ProgramData\ITEQ\ (read/write access required)
+  - User's local temp directory (for temporary files)
+
+Windows Firewall:
+  - Exception may be needed for server executable
+  - Run installer as Administrator to configure automatically
+
+================================================================================
+RECOMMENDED SETUP CONFIGURATION
+================================================================================
+
+Single Computer Setup (Desktop + Server + Database):
+  ✓ One Windows 10/11 computer with 8+ GB RAM
+  ✓ PostgreSQL running locally on the same machine
+  ✓ Desktop app connects to http://localhost:5401
+  ✓ Database connection: localhost:5432
+  ✓ Simplest deployment, suitable for small teams
+
+Multi-Computer Setup (Desktop + Server on different machines):
+  ✓ Computer A: Server API + PostgreSQL (Windows Server 2019/2022)
+  ✓ Computer B: Desktop Application (Windows 10/11)
+  ✓ Desktop connects to Server via network IP address
+  ✓ Database can be on Server or separate machine
+  ✓ Better for larger teams and distributed setups
+
+Enterprise Setup (Dedicated database server):
+  ✓ Computer A: Desktop Application clients
+  ✓ Computer B: Server API (Windows Server 2022)
+  ✓ Computer C: PostgreSQL Database Server (dedicated)
+  ✓ All components connected via corporate network
+  ✓ Suitable for organization-wide deployment
+
+================================================================================
+ANTIVIRUS & SECURITY SOFTWARE
+================================================================================
+
+Compatible:
+  - Windows Defender (built-in, tested)
+  - Norton, McAfee, Kaspersky (recommended versions)
+  - Avast, AVG, Bitdefender
+  - Any reputable enterprise antivirus
+
+Potential Issues:
+  - Some antivirus software may block executable installation
+  - Network monitoring may slow down API communication
+  - Recommendation: Add C:\Program Files\ITEQ\ to whitelist/exclusions
+
+Testing:
+  - Test network connectivity after installation
+  - If API connection fails, check antivirus logs
+  - May need to temporarily disable antivirus to verify issue
+
+================================================================================
+KNOWN LIMITATIONS & COMPATIBILITY NOTES
+================================================================================
+
+Older Windows Versions:
+  - Windows 7/8.1 NOT supported (End of Life - security risk)
+  - Upgrade to Windows 10 or newer required
+
+Virtual Machines:
+  - Supported but ensure adequate resources allocated
+  - Minimum: 4 vCPU, 8 GB RAM, 50 GB disk
+  - Host hypervisor: VMware, Hyper-V, VirtualBox
+
+ARM-Based Processors:
+  - NOT supported (.NET 8.0 x86-64 architecture only)
+  - Apple Silicon Macs not compatible (would need different build)
+
+Containers (Docker):
+  - Server API can run in Docker containers
+  - Desktop application requires Windows (cannot containerize)
+  - Contact support for Docker deployment assistance
+
+================================================================================
+PRE-INSTALLATION CHECKLIST
+================================================================================
+
+Before installing ITEQ Enterprise System, ensure:
+
+Hardware:
+  ☐ System has Windows 10 or 11 (64-bit)
+  ☐ Minimum 8 GB RAM available
+  ☐ At least 2 GB free disk space
+  ☐ Network connectivity confirmed
+
+Software:
+  ☐ .NET 8.0 Runtime installed (or will be bundled)
+  ☐ PostgreSQL 13+ installed and running
+  ☐ PostgreSQL iteqdb database created (or auto-created)
+  ☐ No conflicting software using ports 5401 or 5432
+
+Access & Permissions:
+  ☐ Administrator credentials available for installation
+  ☐ PostgreSQL superuser password known
+  ☐ Firewall configured or ports allowed through
+  ☐ Antivirus whitelist configured (if applicable)
+
+Network:
+  ☐ Network connectivity tested (ping to server)
+  ☐ DNS resolution working (if using hostnames)
+  ☐ Required ports accessible (5401, 5432)
+  ☐ Firewall rules configured
+
+Documentation:
+  ☐ Gather PostgreSQL credentials
+  ☐ Document server IP address or hostname
+  ☐ Note installation path preferences
+  ☐ Review INSTALLATION_GUIDE.html
+
+================================================================================
+SUPPORT & TROUBLESHOOTING
+================================================================================
+
+For issues or questions:
+
+1. Check INSTALLATION_GUIDE.html - Step-by-step instructions
+2. Review troubleshooting section in this document
+3. Check application logs in C:\ProgramData\ITEQ\Logs\
+4. Verify database connectivity with pgAdmin
+5. Contact ITEQ Solutions Ltd support team
+
+Common Issues:
+  - Port 5401 already in use: Change port in client.json
+  - Cannot connect to database: Verify PostgreSQL is running
+  - Desktop app won't start: Check .NET 8.0 Runtime installation
+  - Installer blocked by antivirus: Add exception to whitelist
+
+================================================================================
+Version History
+================================================================================
+
+2026-03-16: Initial system requirements documentation
+           Based on ITEQ System v2026.03 (March Release)
+
+================================================================================
+End of Document
+================================================================================

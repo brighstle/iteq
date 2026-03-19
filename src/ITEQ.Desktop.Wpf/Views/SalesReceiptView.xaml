@@ -1,0 +1,31 @@
+<UserControl x:Class="ITEQ.Desktop.Wpf.Views.SalesReceiptView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="Auto" Width="Auto">
+    <Grid Margin="16">
+        <StackPanel>
+            <ComboBox ItemsSource="{Binding Customers}" SelectedItem="{Binding SelectedCustomer}" DisplayMemberPath="Name" Width="240" Margin="0,0,0,12" />
+            <DataGrid ItemsSource="{Binding ReceiptLines}" AutoGenerateColumns="False" Height="220">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Item" Binding="{Binding Item}" />
+                    <DataGridTextColumn Header="Description" Binding="{Binding Description}" />
+                    <DataGridTextColumn Header="Qty" Binding="{Binding Quantity}" />
+                    <DataGridTextColumn Header="Rate" Binding="{Binding Rate}" />
+                    <DataGridTextColumn Header="TaxCode" Binding="{Binding TaxCode}" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                <TextBlock Text="Subtotal:" Margin="0,0,8,0" />
+                <TextBlock Text="{Binding Subtotal}" />
+                <TextBlock Text="Tax:" Margin="24,0,8,0" />
+                <TextBlock Text="{Binding TaxTotal}" />
+                <TextBlock Text="Total:" Margin="24,0,8,0" />
+                <TextBlock Text="{Binding Total}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                <Button Content="Post Sale" Command="{Binding PostSaleCommand}" Width="140" />
+                <Button Content="Print Receipt" Command="{Binding PrintReceiptCommand}" Width="140" Margin="12,0,0,0" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

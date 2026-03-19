@@ -1,0 +1,62 @@
+<UserControl x:Class="ITEQ.Desktop.Wpf.Controls.ActionTileControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="TileRoot"
+             Margin="0,0,2,0">
+    <Button Width="90" Height="78"
+            Command="{Binding TileCommand, ElementName=TileRoot}"
+            CommandParameter="{Binding TileParam, ElementName=TileRoot}"
+            Focusable="True"
+            Cursor="Hand"
+            ToolTip="{Binding TileLabel, ElementName=TileRoot}">
+        <Button.Template>
+            <ControlTemplate TargetType="Button">
+                <Border x:Name="Bd"
+                        Background="#F2F0EC"
+                        BorderBrush="#C5BFAF"
+                        BorderThickness="1"
+                        CornerRadius="2"
+                        SnapsToDevicePixels="True">
+                    <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Margin="4,4,4,5">
+                        <ContentPresenter Content="{Binding TileIcon, ElementName=TileRoot}"
+                                          HorizontalAlignment="Center"
+                                          Margin="0,0,0,5"
+                                          IsHitTestVisible="False"/>
+                        <TextBlock Text="{Binding TileLabel, ElementName=TileRoot}"
+                                   FontSize="9.5"
+                                   FontFamily="Segoe UI"
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="82"
+                                   LineHeight="13"
+                                   Foreground="#2A2A2A"/>
+                    </StackPanel>
+                </Border>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Bd" Property="Background" Value="#D4E8FF"/>
+                        <Setter TargetName="Bd" Property="BorderBrush" Value="#4A7EBB"/>
+                        <Setter TargetName="Bd" Property="Effect">
+                            <Setter.Value>
+                                <DropShadowEffect BlurRadius="5"
+                                                  ShadowDepth="1"
+                                                  Opacity="0.25"
+                                                  Color="#000066"/>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter TargetName="Bd" Property="Background" Value="#A8C8EE"/>
+                        <Setter TargetName="Bd" Property="BorderBrush" Value="#2A5A9C"/>
+                    </Trigger>
+                    <Trigger Property="IsFocused" Value="True">
+                        <Setter TargetName="Bd" Property="BorderBrush" Value="#4A7EBB"/>
+                        <Setter TargetName="Bd" Property="BorderThickness" Value="1.5"/>
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Button.Template>
+    </Button>
+</UserControl>

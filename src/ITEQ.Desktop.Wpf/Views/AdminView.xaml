@@ -1,0 +1,419 @@
+<UserControl x:Class="ITEQ.Desktop.Wpf.Views.AdminView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="Segoe UI" Background="#F5F5F5"
+             Height="Auto" Width="Auto">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Padding="16,12">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#1A3A52" Offset="0"/>
+                    <GradientStop Color="#2C5F7C" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <TextBlock Text="System Administration" FontSize="16" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+        </Border>
+
+        <!-- Content Tabs -->
+        <TabControl Grid.Row="1" Margin="10" BorderBrush="#DDDDDD">
+
+            <!-- Tab 1: User Management -->
+            <TabItem Header="  Users  " FontSize="12">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="+ Add User" Click="AddUser_Click" Padding="12,6" Background="#27AE60" Foreground="White"
+                                BorderThickness="0" Cursor="Hand" FontSize="12" Margin="0,0,8,0"/>
+                        <Button Content="Edit User" Click="EditUser_Click" Padding="12,6" Background="#0066CC" Foreground="White"
+                                BorderThickness="0" Cursor="Hand" FontSize="12" Margin="0,0,8,0"/>
+                        <Button Content="Reset Password" Click="ResetPwd_Click" Padding="12,6" Background="#E67E22" Foreground="White"
+                                BorderThickness="0" Cursor="Hand" FontSize="12" Margin="0,0,8,0"/>
+                        <Button Content="Deactivate" Click="DeactivateUser_Click" Padding="12,6" Background="#E74C3C" Foreground="White"
+                                BorderThickness="0" Cursor="Hand" FontSize="12"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" x:Name="UsersGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                              RowHeight="32" FontSize="12"
+                              Background="White" AlternatingRowBackground="#F8F8FF"
+                              BorderThickness="1" BorderBrush="#DDDDDD"
+                              HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#1A3A52"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Padding" Value="8,6"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Username" Binding="{Binding Username}" Width="*" MinWidth="140"/>
+                            <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*" MinWidth="180"/>
+                            <DataGridTextColumn Header="Role" Binding="{Binding Role}" Width="120"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock Grid.Row="2" x:Name="UsersStatus" Text="" FontSize="11" Foreground="#666666" Margin="0,8,0,0"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 2: Roles &amp; Permissions -->
+            <TabItem Header="  Roles &amp; Permissions  " FontSize="12">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="300"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Roles List -->
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button Content="+ Add Role" Click="AddRole_Click" Padding="12,6" Background="#27AE60" Foreground="White"
+                                    BorderThickness="0" Cursor="Hand" FontSize="12" Margin="0,0,8,0"/>
+                            <Button Content="Rename" Click="RenameRole_Click" Padding="12,6" Background="#0066CC" Foreground="White"
+                                    BorderThickness="0" Cursor="Hand" FontSize="12"/>
+                        </StackPanel>
+                        <DataGrid Grid.Row="1" x:Name="RolesGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                  GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                                  RowHeight="28" FontSize="11"
+                                  Background="White" AlternatingRowBackground="#F8F8FF"
+                                  BorderThickness="1" BorderBrush="#DDDDDD"
+                                  SelectionChanged="RolesGrid_SelectionChanged">
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#1A3A52"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Padding" Value="8,6"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Role Name" Binding="{Binding Name}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+
+                    <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="#CCCCCC"/>
+
+                    <!-- Permissions -->
+                    <Grid Grid.Column="2" Margin="12,0,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="Permissions for Selected Role" FontWeight="SemiBold" FontSize="12" Foreground="#333333" Margin="0,0,0,8"/>
+                        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="PermissionsPanel" Orientation="Vertical"/>
+                        </ScrollViewer>
+                        <Button Grid.Row="2" Content="Save Permissions" Click="SavePermissions_Click" Padding="12,8"
+                                Background="#27AE60" Foreground="White" BorderThickness="0"
+                                Cursor="Hand" FontSize="12" Margin="0,12,0,0" HorizontalAlignment="Left"/>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 3: Company Info -->
+            <TabItem Header="  Company Info  " FontSize="12">
+                <ScrollViewer Margin="12" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Width="400" HorizontalAlignment="Left">
+                        <TextBlock Text="Company Name" FontSize="12" Foreground="#555555" Margin="0,8,0,4"/>
+                        <TextBox x:Name="CompanyNameBox" Padding="8,6" FontSize="13" BorderBrush="#CCCCCC"/>
+                        <TextBlock Text="Address" FontSize="12" Foreground="#555555" Margin="0,12,0,4"/>
+                        <TextBox x:Name="CompanyAddressBox" Padding="8,6" FontSize="13" Height="60"
+                                 TextWrapping="Wrap" AcceptsReturn="True" BorderBrush="#CCCCCC"/>
+                        <TextBlock Text="Phone" FontSize="12" Foreground="#555555" Margin="0,12,0,4"/>
+                        <TextBox x:Name="CompanyPhoneBox" Padding="8,6" FontSize="13" BorderBrush="#CCCCCC"/>
+                        <TextBlock Text="Email" FontSize="12" Foreground="#555555" Margin="0,12,0,4"/>
+                        <TextBox x:Name="CompanyEmailBox" Padding="8,6" FontSize="13" BorderBrush="#CCCCCC"/>
+                        <TextBlock Text="Website" FontSize="12" Foreground="#555555" Margin="0,12,0,4"/>
+                        <TextBox x:Name="CompanyWebsiteBox" Padding="8,6" FontSize="13" BorderBrush="#CCCCCC"/>
+                        <TextBlock Text="KRA PIN" FontSize="12" Foreground="#555555" Margin="0,12,0,4"/>
+                        <TextBox x:Name="KraPinBox" Padding="8,6" FontSize="13" BorderBrush="#CCCCCC"/>
+                        <Button Content="Save Company Info" Click="SaveCompany_Click" Padding="14,8"
+                                Background="#1A3A52" Foreground="White" BorderThickness="0"
+                                Cursor="Hand" FontSize="12" Margin="0,16,0,0"
+                                HorizontalAlignment="Left"/>
+                        <TextBlock x:Name="CompanyStatus" Text="" FontSize="11" Foreground="#27AE60" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Tab 4: System Settings -->
+            <TabItem Header="  System Settings  " FontSize="12">
+                <ScrollViewer Margin="12" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Width="450" HorizontalAlignment="Left">
+                        <TextBlock Text="POS Settings" FontSize="13" FontWeight="SemiBold" Foreground="#1A3A52" Margin="0,8,0,12"/>
+                        <TextBlock Text="Default Tax Rate (%)" FontSize="12" Foreground="#555555" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TaxRateBox" Padding="8,6" FontSize="13" BorderBrush="#CCCCCC" Margin="0,0,0,8"/>
+                        <TextBlock Text="Currency" FontSize="12" Foreground="#555555" Margin="0,0,0,4"/>
+                        <TextBox x:Name="CurrencyBox" Padding="8,6" FontSize="13" BorderBrush="#CCCCCC" Margin="0,0,0,8"/>
+                        <TextBlock Text="Receipt Header" FontSize="12" Foreground="#555555" Margin="0,0,0,4"/>
+                        <TextBox x:Name="ReceiptHeaderBox" Padding="8,6" FontSize="13" BorderBrush="#CCCCCC" Margin="0,0,0,8"/>
+                        <TextBlock Text="Receipt Footer" FontSize="12" Foreground="#555555" Margin="0,0,0,4"/>
+                        <TextBox x:Name="ReceiptFooterBox" Padding="8,6" FontSize="13" BorderBrush="#CCCCCC" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Inventory Settings" FontSize="13" FontWeight="SemiBold" Foreground="#1A3A52" Margin="0,12,0,12"/>
+                        <TextBlock Text="Default Reorder Level" FontSize="12" Foreground="#555555" Margin="0,0,0,4"/>
+                        <TextBox x:Name="ReorderLevelBox" Padding="8,6" FontSize="13" BorderBrush="#CCCCCC" Margin="0,0,0,8"/>
+                        <TextBlock Text="Default Unit of Measure" FontSize="12" Foreground="#555555" Margin="0,0,0,4"/>
+                        <TextBox x:Name="DefaultUomBox" Padding="8,6" FontSize="13" BorderBrush="#CCCCCC" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="Financial Settings" FontSize="13" FontWeight="SemiBold" Foreground="#1A3A52" Margin="0,12,0,12"/>
+                        <TextBlock Text="Fiscal Year Start Month" FontSize="12" Foreground="#555555" Margin="0,0,0,4"/>
+                        <TextBox x:Name="FiscalYearBox" Padding="8,6" FontSize="13" BorderBrush="#CCCCCC" Margin="0,0,0,8"/>
+                        <TextBlock Text="VAT Registration No" FontSize="12" Foreground="#555555" Margin="0,0,0,4"/>
+                        <TextBox x:Name="VatRegBox" Padding="8,6" FontSize="13" BorderBrush="#CCCCCC" Margin="0,0,0,12"/>
+
+                        <Button Content="Save Settings" Click="SaveSettings_Click" Padding="14,8"
+                                Background="#1A3A52" Foreground="White" BorderThickness="0"
+                                Cursor="Hand" FontSize="12" Margin="0,16,0,0"
+                                HorizontalAlignment="Left"/>
+                        <TextBlock x:Name="SettingsStatus" Text="" FontSize="11" Foreground="#27AE60" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Tab 5: Stores / Branches -->
+            <TabItem Header="  Stores / Branches  " FontSize="12">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="+ Add Branch" Click="AddBranch_Click" Padding="12,6" Background="#27AE60" Foreground="White"
+                                BorderThickness="0" Cursor="Hand" FontSize="12" Margin="0,0,8,0"/>
+                        <Button Content="Edit" Click="EditBranch_Click" Padding="12,6" Background="#0066CC" Foreground="White"
+                                BorderThickness="0" Cursor="Hand" FontSize="12"/>
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" x:Name="BranchesGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                              RowHeight="32" FontSize="12"
+                              Background="White" AlternatingRowBackground="#F8F8FF"
+                              BorderThickness="1" BorderBrush="#DDDDDD"
+                              HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#1A3A52"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Padding" Value="8,6"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="100"/>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock Grid.Row="2" x:Name="BranchesStatus" Text="" FontSize="11" Foreground="#666666" Margin="0,8,0,0"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 6: Audit Log -->
+            <TabItem Header="  Audit Log  " FontSize="12">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Button Grid.Row="0" Content="Refresh" Click="RefreshAudit_Click" Padding="12,6"
+                            Background="#0066CC" Foreground="White" BorderThickness="0"
+                            Cursor="Hand" FontSize="12" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+                    <DataGrid Grid.Row="1" x:Name="AuditGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                              RowHeight="28" FontSize="11"
+                              Background="White" AlternatingRowBackground="#F8F8FF"
+                              BorderThickness="1" BorderBrush="#DDDDDD"
+                              HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#1A3A52"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Padding" Value="8,6"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Timestamp" Binding="{Binding Timestamp, StringFormat=G}" Width="160"/>
+                            <DataGridTextColumn Header="User" Binding="{Binding User}" Width="100"/>
+                            <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="100"/>
+                            <DataGridTextColumn Header="Entity" Binding="{Binding Entity}" Width="100"/>
+                            <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 7: System Tools -->
+            <TabItem Header="  System Tools  " FontSize="12">
+                <StackPanel Margin="16">
+                    <TextBlock Text="System Diagnostics" FontSize="14" FontWeight="SemiBold" Foreground="#333333" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Button Content="Test API Connection" Click="TestApi_Click" Padding="14,8"
+                                Background="#0066CC" Foreground="White" BorderThickness="0"
+                                Cursor="Hand" FontSize="12" Margin="0,0,8,0"/>
+                        <Button Content="View API Version" Click="ViewVersion_Click" Padding="14,8"
+                                Background="#0066CC" Foreground="White" BorderThickness="0"
+                                Cursor="Hand" FontSize="12" Margin="0,0,8,0"/>
+                        <Button Content="Ping Database" Click="PingDb_Click" Padding="14,8"
+                                Background="#0066CC" Foreground="White" BorderThickness="0"
+                                Cursor="Hand" FontSize="12"/>
+                    </StackPanel>
+                    <Border BorderBrush="#CCCCCC" BorderThickness="1" Padding="12" Margin="0,12,0,0" Background="White">
+                        <TextBlock x:Name="ToolsOutput" Text="Test results will appear here..." FontSize="11" Foreground="#555555"
+                                   TextWrapping="Wrap" FontFamily="Courier New"/>
+                    </Border>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Tab 8: Backup & Restore -->
+            <TabItem Header="  Backup &amp; Restore  " FontSize="12">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="16">
+                        <!-- Backup Section -->
+                        <TextBlock Text="Create Backups" FontSize="14" FontWeight="SemiBold" Foreground="#1A3A52" Margin="0,0,0,12"/>
+
+                        <!-- Backup Options Grid -->
+                        <Border BorderBrush="#E0E0E0" BorderThickness="1" Padding="12" Background="#F8F8F8" CornerRadius="4" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="200"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Full Database Backup -->
+                                <StackPanel Grid.Column="0" Grid.Row="0" Margin="0,0,12,12">
+                                    <TextBlock Text="💾 Full Database Backup" FontSize="12" FontWeight="SemiBold" Foreground="#1A3A52"/>
+                                    <TextBlock Text="Complete backup of all data (inventory, customers, sales, financial)" FontSize="10" Foreground="#666" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Grid.Row="0" Content="Backup Now" Click="BackupFull_Click" Padding="12,8"
+                                        Background="#27AE60" Foreground="White" BorderThickness="0" FontSize="11" Margin="0,0,0,12"/>
+
+                                <!-- Inventory Backup -->
+                                <StackPanel Grid.Column="0" Grid.Row="1" Margin="0,0,12,12">
+                                    <TextBlock Text="📦 Inventory Data Backup" FontSize="12" FontWeight="SemiBold" Foreground="#1A3A52"/>
+                                    <TextBlock Text="Backup of products, stock levels, adjustments, transfers" FontSize="10" Foreground="#666" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Grid.Row="1" Content="Backup Now" Click="BackupInventory_Click" Padding="12,8"
+                                        Background="#27AE60" Foreground="White" BorderThickness="0" FontSize="11" Margin="0,0,0,12"/>
+
+                                <!-- Sales & Customers Backup -->
+                                <StackPanel Grid.Column="0" Grid.Row="2" Margin="0,0,12,12">
+                                    <TextBlock Text="👥 Sales &amp; Customers Backup" FontSize="12" FontWeight="SemiBold" Foreground="#1A3A52"/>
+                                    <TextBlock Text="Backup of customer records, invoices, orders, payments" FontSize="10" Foreground="#666" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Grid.Row="2" Content="Backup Now" Click="BackupSales_Click" Padding="12,8"
+                                        Background="#27AE60" Foreground="White" BorderThickness="0" FontSize="11" Margin="0,0,0,12"/>
+
+                                <!-- Financial Backup -->
+                                <StackPanel Grid.Column="0" Grid.Row="3" Margin="0,0,12,12">
+                                    <TextBlock Text="💰 Financial Data Backup" FontSize="12" FontWeight="SemiBold" Foreground="#1A3A52"/>
+                                    <TextBlock Text="Backup of accounts, journal entries, payments, bank reconciliation" FontSize="10" Foreground="#666" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Grid.Row="3" Content="Backup Now" Click="BackupFinancial_Click" Padding="12,8"
+                                        Background="#27AE60" Foreground="White" BorderThickness="0" FontSize="11" Margin="0,0,0,12"/>
+
+                                <!-- Configuration Backup -->
+                                <StackPanel Grid.Column="0" Grid.Row="4" Margin="0,0,12,0">
+                                    <TextBlock Text="⚙️ Configuration Backup" FontSize="12" FontWeight="SemiBold" Foreground="#1A3A52"/>
+                                    <TextBlock Text="Backup of company info, settings, users, roles, permissions" FontSize="10" Foreground="#666" Margin="0,4,0,0"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Grid.Row="4" Content="Backup Now" Click="BackupConfig_Click" Padding="12,8"
+                                        Background="#27AE60" Foreground="White" BorderThickness="0" FontSize="11"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Backup Location & Schedule -->
+                        <TextBlock Text="Backup Location &amp; Settings" FontSize="13" FontWeight="SemiBold" Foreground="#1A3A52" Margin="0,12,0,12"/>
+                        <StackPanel Width="500" HorizontalAlignment="Left">
+                            <TextBlock Text="Backup Destination" FontSize="11" Foreground="#555" Margin="0,0,0,4"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <TextBox x:Name="BackupPathBox" Padding="8,6" FontSize="11" BorderBrush="#CCCCCC" Width="360"/>
+                                <Button Content="Browse..." Click="BrowseBackupPath_Click" Padding="10,6" Margin="8,0,0,0"
+                                        Background="#0066CC" Foreground="White" BorderThickness="0" FontSize="11"/>
+                            </StackPanel>
+
+                            <TextBlock Text="Auto-Backup Schedule" FontSize="11" Foreground="#555" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="BackupScheduleCombo" Padding="8,6" FontSize="11" Margin="0,0,0,12">
+                                <ComboBoxItem Content="None (Manual Only)" IsSelected="True"/>
+                                <ComboBoxItem Content="Daily at Midnight"/>
+                                <ComboBoxItem Content="Daily at 2:00 AM"/>
+                                <ComboBoxItem Content="Every Sunday at Midnight"/>
+                                <ComboBoxItem Content="Every Friday at 6:00 PM"/>
+                            </ComboBox>
+
+                            <TextBlock Text="Retention Period (days)" FontSize="11" Foreground="#555" Margin="0,0,0,4"/>
+                            <TextBox x:Name="BackupRetentionBox" Padding="8,6" FontSize="11" BorderBrush="#CCCCCC" Text="30" Margin="0,0,0,12"/>
+
+                            <Button Content="Save Settings" Click="SaveBackupSettings_Click" Padding="14,8"
+                                    Background="#1A3A52" Foreground="White" BorderThickness="0"
+                                    Cursor="Hand" FontSize="12" HorizontalAlignment="Left" Margin="0,0,0,12"/>
+                        </StackPanel>
+
+                        <!-- Recent Backups -->
+                        <TextBlock Text="Recent Backups" FontSize="13" FontWeight="SemiBold" Foreground="#1A3A52" Margin="0,16,0,12"/>
+                        <DataGrid x:Name="BackupsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                  GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                                  RowHeight="28" FontSize="11" Height="200"
+                                  Background="White" AlternatingRowBackground="#F8F8FF"
+                                  BorderThickness="1" BorderBrush="#DDDDDD">
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#1A3A52"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Padding" Value="8,6"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Filename" Binding="{Binding Filename}" Width="250"/>
+                                <DataGridTextColumn Header="Type" Binding="{Binding BackupType}" Width="120"/>
+                                <DataGridTextColumn Header="Size" Binding="{Binding Size}" Width="100"/>
+                                <DataGridTextColumn Header="Created" Binding="{Binding CreatedAt, StringFormat=g}" Width="160"/>
+                                <DataGridTemplateColumn Header="Actions" Width="100">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Content="Restore" Click="RestoreBackup_Click" Padding="8,4"
+                                                        Background="#0066CC" Foreground="White" BorderThickness="0" FontSize="10" Margin="0,0,4,0"/>
+                                                <Button Content="Delete" Click="DeleteBackup_Click" Padding="8,4"
+                                                        Background="#E74C3C" Foreground="White" BorderThickness="0" FontSize="10"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <TextBlock x:Name="BackupStatus" Text="" FontSize="11" Foreground="#27AE60" Margin="0,12,0,0"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</UserControl>

@@ -1,0 +1,58 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using ITEQ.Client.Common;
+
+namespace ITEQ.Desktop.Wpf.Views
+{
+    public partial class VendorsView : UserControl
+    {
+        private readonly ApiClient _api;
+        private List<VendorRow> _rows = new();
+
+        public VendorsView()
+        {
+            InitializeComponent();
+            _api = new ApiClient();
+            var token = AuthTokenStore.LoadToken();
+            if (token != null) _api.SetToken(token);
+            Loaded += async (_, _) => await LoadAsync();
+        }
+
+        private async Task LoadAsync()
+        {
+            try
+            {
+                var resp = await _api.GetAsync("api/erp/vendors");
+                if (resp.IsSuccessStatusCode)
+                {
+                    var json = await resp.Content.ReadAsStringAsync();
+                    var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+                    var vendors = JsonSerializer.Deserialize<List<VendorRow>>(json, opts) ?? new();
+                    _rows = vendors;
+                }
+            }
+            catch { }
+        }
+
+        private void Add_Click(object sender, RoutedEventArgs e) { }
+        private void Edit_Click(object sender, RoutedEventArgs e) { }
+        private void Delete_Click(object sender, RoutedEventArgs e) { }
+        private void Refresh_Click(object sender, RoutedEventArgs e) => _ = LoadAsync();
+
+        private class VendorRow
+        {
+            public Guid Id { get; set; }
+            public string Name { get; set; } = string.Empty;
+            public string Code { get; set; } = string.Empty;
+            public string Phone { get; set; } = string.Empty;
+            public string Email { get; set; } = string.Empty;
+            public string Location { get; set; } = string.Empty;
+            public decimal Balance { get; set; }
+        }
+    }
+}

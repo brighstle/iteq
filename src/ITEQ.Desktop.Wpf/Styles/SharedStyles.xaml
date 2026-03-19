@@ -1,0 +1,192 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:System="clr-namespace:System;assembly=netstandard">
+
+    <!-- Color Palette -->
+    <SolidColorBrush x:Key="PrimaryColor">#1A3A52</SolidColorBrush>
+    <SolidColorBrush x:Key="SecondaryColor">#0066CC</SolidColorBrush>
+    <SolidColorBrush x:Key="AccentColor">#FF6B6B</SolidColorBrush>
+    <SolidColorBrush x:Key="SuccessColor">#27AE60</SolidColorBrush>
+    <SolidColorBrush x:Key="WarningColor">#F39C12</SolidColorBrush>
+    <SolidColorBrush x:Key="BackgroundColor">#F5F5F5</SolidColorBrush>
+    <SolidColorBrush x:Key="CardBackground">White</SolidColorBrush>
+    <SolidColorBrush x:Key="BorderColor">#E0E0E0</SolidColorBrush>
+    <SolidColorBrush x:Key="TextPrimary">#333333</SolidColorBrush>
+    <SolidColorBrush x:Key="TextSecondary">#666666</SolidColorBrush>
+    <SolidColorBrush x:Key="TextLight">#999999</SolidColorBrush>
+
+    <!-- Typography -->
+    <Style x:Key="HeadingLarge" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="28"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource PrimaryColor}"/>
+        <Setter Property="Margin" Value="0,0,0,10"/>
+    </Style>
+
+    <Style x:Key="HeadingMedium" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource PrimaryColor}"/>
+        <Setter Property="Margin" Value="0,0,0,8"/>
+    </Style>
+
+    <Style x:Key="HeadingSmall" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="Margin" Value="0,0,0,6"/>
+    </Style>
+
+    <!-- Buttons -->
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource SecondaryColor}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#004999"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource SecondaryColor}"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="{StaticResource SecondaryColor}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                        <TextBlock Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Content}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#F0F8FF"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Sidebar Menu Button Style -->
+    <Style x:Key="SidebarMenuButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="#ECEFF1"/>
+        <Setter Property="Padding" Value="16,12"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#34495E"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter Property="Background" Value="#1F2E3E"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Card Style -->
+    <Style x:Key="CardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource CardBackground}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Padding" Value="15"/>
+        <Setter Property="Margin" Value="0,0,10,10"/>
+    </Style>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         DASHBOARD / HOME SCREEN STYLES
+         Used by HomeDashboardView, DashboardSectionControl, ActionTileControl
+    ════════════════════════════════════════════════════════════════ -->
+
+    <!-- Dashboard beige/warm background -->
+    <SolidColorBrush x:Key="DashboardBackground">#E4E0D6</SolidColorBrush>
+
+    <!-- Section header blue gradient: start color -->
+    <Color x:Key="SectionHeaderStart">#2B6EC8</Color>
+    <!-- Section header blue gradient: end color -->
+    <Color x:Key="SectionHeaderEnd">#1A4EA4</Color>
+
+    <!-- Section tile area background -->
+    <SolidColorBrush x:Key="TileAreaBackground">#ECEBE3</SolidColorBrush>
+
+    <!-- Default tile face -->
+    <SolidColorBrush x:Key="TileFace">#F2F0EC</SolidColorBrush>
+    <!-- Tile border -->
+    <SolidColorBrush x:Key="TileBorder">#C5BFAF</SolidColorBrush>
+    <!-- Tile hover face -->
+    <SolidColorBrush x:Key="TileHoverFace">#D4E8FF</SolidColorBrush>
+    <!-- Tile hover border -->
+    <SolidColorBrush x:Key="TileHoverBorder">#4A7EBB</SolidColorBrush>
+    <!-- Tile pressed -->
+    <SolidColorBrush x:Key="TilePressedFace">#A8C8EE</SolidColorBrush>
+
+    <!-- Workflow arrow separator -->
+    <SolidColorBrush x:Key="ArrowSeparatorColor">#AAAAAA</SolidColorBrush>
+
+    <!-- Shell header primary dark blue -->
+    <SolidColorBrush x:Key="ShellHeaderStart">#132858</SolidColorBrush>
+    <SolidColorBrush x:Key="ShellHeaderEnd">#1A4080</SolidColorBrush>
+
+    <!-- Status bar background -->
+    <SolidColorBrush x:Key="StatusBarBackground">#1A3252</SolidColorBrush>
+
+    <!-- Category strip -->
+    <SolidColorBrush x:Key="CategoryStripBackground">#1050A0</SolidColorBrush>
+
+    <!-- I-TEQ logo badge red -->
+    <SolidColorBrush x:Key="LogoBadgeRed">#CC1111</SolidColorBrush>
+
+    <!-- ════════════════════════════════════════════════════════════════
+         ITEQ COMPANY PROFILE DATA (EMBEDDED STRINGS)
+         These are used for display in headers, footers, and about dialogs
+    ════════════════════════════════════════════════════════════════ -->
+
+    <System:String x:Key="CompanyName">I-TEQ Solutions Ltd</System:String>
+    <System:String x:Key="CompanySlogan">Expect More - Pay Less - Everyday</System:String>
+    <System:String x:Key="CompanyLocation">I-TEQ Business Park, Thika, Industrial Area, Munene Mbingu Street</System:String>
+    <System:String x:Key="CompanyPhone1">+254 112 972 308</System:String>
+    <System:String x:Key="CompanyPhone2">+254 112 972 816</System:String>
+    <System:String x:Key="CompanyEmail">crom@iteqmart.com</System:String>
+    <System:String x:Key="CompanyWebsite">www.iteqstores.co.ke</System:String>
+
+    <System:String x:Key="CompanyDescription">A seasoned and experienced distributor, market leader in oils, greases, and industrial lubricants. We serve distribution and warehousing operations across the country with small to bulk quantity deliveries.</System:String>
+
+    <System:String x:Key="ServiceValuesText">Customer Service • Technical Support • After-Sales Service • Wide Product Variety • Every Day Low Prices • Genuine Products</System:String>
+
+    <!-- Business Divisions -->
+    <System:String x:Key="DivisionLubricants">Auto &amp; Industrial Lubricants</System:String>
+    <System:String x:Key="DivisionStationery">Books, Stationery &amp; Plastics</System:String>
+    <System:String x:Key="DivisionMotorcycle">Motorcycle Parts</System:String>
+
+</ResourceDictionary>

@@ -1,0 +1,40 @@
+<UserControl x:Class="ITEQ.Desktop.Wpf.Controls.DashboardSectionControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="SectionRoot">
+    <StackPanel>
+        <!-- Section header bar -->
+        <Border Padding="12,5">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                    <GradientStop Color="#2B6EC8" Offset="0"/>
+                    <GradientStop Color="#1A4EA4" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="{Binding SectionTitle, ElementName=SectionRoot}"
+                           FontSize="12"
+                           FontWeight="Bold"
+                           FontFamily="Segoe UI"
+                           Foreground="White"
+                           VerticalAlignment="Center"/>
+                <TextBlock Text=" &#x25B8;"
+                           FontSize="11"
+                           Foreground="#90B8E8"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Tiles area -->
+        <Border Background="#ECEBE3"
+                BorderBrush="#CAC4B0"
+                BorderThickness="0,0,0,2"
+                Padding="14,12,14,14">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Disabled"
+                          PanningMode="HorizontalOnly">
+                <ContentPresenter Content="{Binding SectionTiles, ElementName=SectionRoot}"/>
+            </ScrollViewer>
+        </Border>
+    </StackPanel>
+</UserControl>

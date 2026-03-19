@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ITEQ Solutions Ltd Management System - Comprehensive System Summary & Technical Reference</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #fafafa; margin: 0; padding: 0; }
+        .container { max-width: 1100px; margin: 40px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #ccc; padding: 32px; }
+        h1, h2, h3 { color: #2a3a4a; }
+        ul, ol { margin-left: 24px; }
+        .module { margin-bottom: 32px; }
+        .workflow, .summary, .section { background: #f5f7fa; border-left: 4px solid #4a90e2; padding: 16px; margin-bottom: 16px; }
+        .summary { background: #e8f5e9; border-left: 4px solid #43a047; }
+        .stats { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 24px; }
+        .stat { background: #e3e3e3; border-radius: 6px; padding: 12px 24px; font-size: 1.1em; }
+        .toc { background: #f0f0f0; border-radius: 6px; padding: 12px 24px; margin-bottom: 24px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>ITEQ Solutions Ltd Management System</h1>
+    <h3>Enterprise ERP & POS Solution</h3>
+    <p>Version 2.0 &mdash; February 2026<br>.NET 8.0 / PostgreSQL<br>Desktop (WPF) &bull; REST API &bull; Multi-Module</p>
+
+    <div class="toc">
+        <b>Table of Contents</b>
+        <ul>
+            <li>Executive Summary</li>
+            <li>System Architecture</li>
+            <li>Technology Stack</li>
+            <li>Project Statistics</li>
+            <li>Solution Structure</li>
+            <li>Module Inventory</li>
+            <li>Core Business Modules</li>
+            <li>Advanced Modules</li>
+            <li>Desktop Client (WPF)</li>
+            <li>API Layer</li>
+            <li>Database Schema</li>
+            <li>Security & Compliance</li>
+            <li>Testing & Quality</li>
+            <li>Deployment Options</li>
+            <li>Installation Guide</li>
+            <li>Regulatory Compliance</li>
+            <li>Roadmap & Contact</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>1. Executive Summary</h2>
+        <p>ITEQ Solutions Ltd Management System is a comprehensive, modular ERP and POS platform for Kenyan businesses. It integrates accounting, inventory, payroll, loans, admin, and analytics into a unified system, accessible via a native WPF desktop client and REST API. Built for multi-branch, multi-department operations, it ensures robust transaction safety, auditability, and seamless integration.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat"><b>18</b> API Controllers</div>
+        <div class="stat"><b>14</b> WPF Views</div>
+        <div class="stat"><b>32</b> Automated Tests</div>
+        <div class="stat"><b>22</b> Database Tables</div>
+        <div class="stat"><b>120+</b> C# Source Files</div>
+    </div>
+
+    <div class="section">
+        <h2>2. System Architecture</h2>
+        <ul>
+            <li>Clean Architecture: Domain &rarr; Infrastructure &rarr; API &rarr; Desktop</li>
+            <li>WPF Desktop Client for power users</li>
+            <li>REST API (ASP.NET Core 8.0) for integrations</li>
+            <li>PostgreSQL database with migration scripts</li>
+            <li>Outbox pattern for reliable integrations</li>
+            <li>Atomic commit for stock, GL, and outbox</li>
+            <li>Audit trail and posting profiles for compliance</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>3. Technology Stack</h2>
+        <ul>
+            <li>.NET 8.0 (LTS)</li>
+            <li>ASP.NET Core 8.0</li>
+            <li>EF Core & Dapper ORM</li>
+            <li>PostgreSQL</li>
+            <li>WPF (Material Design In XAML)</li>
+            <li>Serilog Logging</li>
+            <li>Swagger/OpenAPI</li>
+            <li>Windows Service / IIS / Docker</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>4. Project Statistics</h2>
+        <ul>
+            <li>7 Solution Projects</li>
+            <li>120+ C# Files</li>
+            <li>14 WPF Views</li>
+            <li>18 API Controllers</li>
+            <li>32 Automated Tests</li>
+            <li>22 Database Tables</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>5. Solution Structure</h2>
+        <ul>
+            <li><b>ITEQ.Shared:</b> Shared types and utilities</li>
+            <li><b>ITEQ.Server.Domain:</b> Domain models and logic</li>
+            <li><b>ITEQ.Server.Infrastructure:</b> Data access, EF Core, repositories</li>
+            <li><b>ITEQ.Server.Api:</b> REST API (port 5401)</li>
+            <li><b>ITEQ.Server.Service:</b> Background jobs (outbox, audit, sync)</li>
+            <li><b>ITEQ.POS, ITEQ.WMS, ITEQ.ERP:</b> WPF clients</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>6. Module Inventory</h2>
+        <ul>
+            <li><b>Admin:</b> User, role, permission, settings, custom fields</li>
+            <li><b>WMS:</b> Warehouse, bin, product, inventory, serials, lots, transactions</li>
+            <li><b>POS:</b> Sale, payment, shift, receipt, Z report</li>
+            <li><b>Accounting:</b> COA, GL, fiscal period, posting profile, audit log</li>
+            <li><b>Payroll:</b> Employee, payroll run, payslip, statutory reports</li>
+            <li><b>Loans:</b> Application, approval, disbursement, repayment</li>
+            <li><b>AR/AP:</b> Customer, supplier, invoice, bill, payment, receipt</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>7. Core Business Modules</h2>
+        <ul>
+            <li><b>POS:</b> Sale creation, payment processing, shift management, receipt generation, atomic posting</li>
+            <li><b>WMS:</b> Inventory tracking, goods receipt, dispatch, wave picking, FIFO/LIFO, integration with accounting</li>
+            <li><b>Accounting:</b> COA management, GL posting/reversal, fiscal period, posting profiles, trial balance, audit</li>
+            <li><b>Admin:</b> User/role/permission management, settings, audit</li>
+            <li><b>Payroll:</b> Employee management, payroll processing, payslip, posting to accounting</li>
+            <li><b>Loans:</b> Application, approval, disbursement, repayment, accounting integration</li>
+            <li><b>AR/AP:</b> Customer/supplier management, invoice/bill, payment/receipt, reporting</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>8. Advanced Modules</h2>
+        <ul>
+            <li><b>Audit Trail:</b> All operations logged for compliance</li>
+            <li><b>Outbox Pattern:</b> Reliable integration with external systems</li>
+            <li><b>Posting Profiles:</b> Configurable event-driven accounting</li>
+            <li><b>Idempotency:</b> Duplicate prevention in all posting workflows</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>9. Desktop Client (WPF)</h2>
+        <ul>
+            <li>Material Design UI</li>
+            <li>ShellView for navigation</li>
+            <li>HomeDashboardView for quick access</li>
+            <li>Module-specific views: Admin, Inventory, Employees, Banking, Reports, Vendors, Customers</li>
+            <li>MVVM architecture, dependency injection</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>10. API Layer</h2>
+        <ul>
+            <li>RESTful endpoints for all modules</li>
+            <li>18 controllers, CRUD and business operations</li>
+            <li>Swagger/OpenAPI documentation</li>
+            <li>JWT authentication, role-based authorization</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>11. Database Schema</h2>
+        <ul>
+            <li>22 tables across all modules</li>
+            <li>Migration scripts for schema evolution</li>
+            <li>Audit log, outbox, posting profiles, GL, inventory, payroll, loans</li>
+            <li>Seed data for COA, roles, permissions</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>12. Security & Compliance</h2>
+        <ul>
+            <li>JWT authentication</li>
+            <li>Role-based permission model</li>
+            <li>Audit trail for all actions</li>
+            <li>Idempotency and duplicate prevention</li>
+            <li>Compliance with Kenyan VAT, KES currency, audit requirements</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>13. Testing & Quality</h2>
+        <ul>
+            <li>32 automated tests</li>
+            <li>Test coverage for atomic posting, duplicate prevention, audit, bin freeze, VAT, loan math</li>
+            <li>Build and test status: Solution builds and tests pass</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>14. Deployment Options</h2>
+        <ul>
+            <li>Windows Service, IIS, Docker</li>
+            <li>WPF desktop client for power users</li>
+            <li>API for integrations and web clients</li>
+            <li>Installer for zero-config setup</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>15. Installation Guide</h2>
+        <ul>
+            <li>Step-by-step installer for Windows</li>
+            <li>Database auto-migration</li>
+            <li>SMTP/email setup for notifications</li>
+            <li>Background worker configuration for outbox and audit</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>16. Regulatory Compliance</h2>
+        <ul>
+            <li>Kenya VAT 16% pre-configured</li>
+            <li>KES currency throughout</li>
+            <li>Standard Chart of Accounts</li>
+            <li>Audit log and approval chains</li>
+            <li>Statutory payroll deductions</li>
+        </ul>
+    </div>
+
+    <div class="section summary">
+        <h2>Summary</h2>
+        <p>ITEQ Solutions Ltd Management System delivers robust, end-to-end workflows for all business modules, ensuring transaction safety, auditability, and seamless integration. The WPF desktop client and REST API provide a unified, efficient user experience for Kenyan enterprises.</p>
+    </div>
+
+    <div class="section">
+        <h2>Roadmap & Contact</h2>
+        <ul>
+            <li>Email invoicing & automated reminders (planned)</li>
+            <li>MPesa API integration (core implemented)</li>
+            <li>Bank feeds & automated reconciliation (core implemented)</li>
+            <li>Mobile native app (planned)</li>
+            <li>Multi-currency support (complete)</li>
+            <li>Advanced analytics & BI (core complete)</li>
+            <li>Cloud-native deployment (supported)</li>
+        </ul>
+        <p><b>Company:</b> ITEQ Solutions Ltd<br><b>Location:</b> thika munene industries<br><b>Phone:</b> 0729347075<br><b>Version:</b> 2.0 &mdash; February 2026<br>.NET 8.0 &bull; PostgreSQL &bull; WPF Desktop &bull; REST API &bull; 18 API Controllers &bull; 32 Tests</p>
+    </div>
+</div>
+</body>
+</html>

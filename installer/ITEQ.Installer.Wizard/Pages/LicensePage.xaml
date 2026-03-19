@@ -1,0 +1,18 @@
+<Page x:Class="ITEQ.Installer.Wizard.Pages.LicensePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="License">
+    <Grid>
+        <StackPanel VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="20">
+            <TextBlock Text="License Agreement" FontSize="20" Margin="0,0,0,10" FontWeight="Bold" />
+            <ScrollViewer Height="300" Margin="0,0,0,10" BorderBrush="#CCCCCC" BorderThickness="1">
+                <TextBox Name="LicenseTextBox" IsReadOnly="True" TextWrapping="Wrap" Padding="10" Background="White" Foreground="Black" />
+            </ScrollViewer>
+            <CheckBox Name="AcceptCheckBox" Content="I accept the terms and conditions" Margin="0,0,0,20" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,0">
+                <Button Content="Back" Width="110" Click="Back_Click" Margin="0,0,10,0" />
+                <Button Content="Next" Width="110" Click="Next_Click" IsEnabled="False" Name="NextButton" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Page>

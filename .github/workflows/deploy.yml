@@ -1,0 +1,87 @@
+name: Deploy to Ubuntu
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build and Publish
+        run: |
+          cd src/ITEQ.Server.Api
+          dotnet clean
+          dotnet publish -c Release -r linux-x64 --self-contained
+
+      - name: Deploy to Ubuntu
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H $DEPLOY_HOST >> ~/.ssh/known_hosts 2>/dev/null
+
+          # Deploy binaries
+          ssh -i ~/.ssh/deploy_key $DEPLOY_USER@$DEPLOY_HOST << 'EOF'
+          set -e
+          cd /var/www/iteq
+
+          # Pull latest changes
+          git pull origin main
+
+          # Stop the API service if running
+          pkill -f "ITEQ.Server.Api" || true
+          sleep 2
+
+          # Copy published binaries to deployment folder
+          mkdir -p /var/www/iteq/api-deployment
+          cp -r src/ITEQ.Server.Api/bin/Release/net8.0/linux-x64/* /var/www/iteq/api-deployment/
+
+          # Set execute permissions
+          chmod +x /var/www/iteq/api-deployment/ITEQ.Server.Api
+
+          # Start the API service in background
+          cd /var/www/iteq/api-deployment
+          nohup ./ITEQ.Server.Api > /tmp/iteq-api.log 2>&1 &
+
+          echo "API deployed and started successfully"
+          sleep 3
+          ps aux | grep "ITEQ.Server.Api" | grep -v grep || echo "WARNING: API process not found"
+          EOF
+
+      - name: Verify Deployment
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H $DEPLOY_HOST >> ~/.ssh/known_hosts 2>/dev/null
+
+          # Check if API is running and responding
+          ssh -i ~/.ssh/deploy_key $DEPLOY_USER@$DEPLOY_HOST << 'EOF'
+          sleep 3
+          if curl -s http://localhost:5401/api/health &>/dev/null; then
+            echo "✓ API is responding"
+          else
+            echo "⚠ API may not be responding yet, checking logs..."
+            tail -20 /tmp/iteq-api.log
+          fi
+          EOF

@@ -1,12 +1,12 @@
 {
   "runtimeTarget": {
-    "name": ".NETCoreApp,Version=v8.0/win-x64",
+    "name": ".NETCoreApp,Version=v8.0/linux-x64",
     "signature": ""
   },
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v8.0": {},
-    ".NETCoreApp,Version=v8.0/win-x64": {
+    ".NETCoreApp,Version=v8.0/linux-x64": {
       "ITEQ.Server.Api/1.0.0": {
         "dependencies": {
           "ITEQ.Server.Domain": "1.0.0",
@@ -23,14 +23,14 @@
           "Serilog.Sinks.File": "7.0.0",
           "Swashbuckle.AspNetCore": "6.6.2",
           "System.IdentityModel.Tokens.Jwt": "8.16.0",
-          "runtimepack.Microsoft.NETCore.App.Runtime.win-x64": "8.0.24",
-          "runtimepack.Microsoft.AspNetCore.App.Runtime.win-x64": "8.0.24"
+          "runtimepack.Microsoft.NETCore.App.Runtime.linux-x64": "8.0.24",
+          "runtimepack.Microsoft.AspNetCore.App.Runtime.linux-x64": "8.0.24"
         },
         "runtime": {
           "ITEQ.Server.Api.dll": {}
         }
       },
-      "runtimepack.Microsoft.NETCore.App.Runtime.win-x64/8.0.24": {
+      "runtimepack.Microsoft.NETCore.App.Runtime.linux-x64/8.0.24": {
         "runtime": {
           "Microsoft.CSharp.dll": {
             "assemblyVersion": "8.0.0.0",
@@ -706,51 +706,51 @@
           }
         },
         "native": {
-          "Microsoft.DiaSymReader.Native.amd64.dll": {
-            "fileVersion": "14.42.34436.0"
+          "createdump": {
+            "fileVersion": "0.0.0.0"
           },
-          "System.IO.Compression.Native.dll": {
-            "fileVersion": "8.0.2426.7010"
+          "libSystem.Globalization.Native.so": {
+            "fileVersion": "0.0.0.0"
           },
-          "clretwrc.dll": {
-            "fileVersion": "8.0.2426.7010"
+          "libSystem.IO.Compression.Native.so": {
+            "fileVersion": "0.0.0.0"
           },
-          "clrgc.dll": {
-            "fileVersion": "8.0.2426.7010"
+          "libSystem.Native.so": {
+            "fileVersion": "0.0.0.0"
           },
-          "clrjit.dll": {
-            "fileVersion": "8.0.2426.7010"
+          "libSystem.Net.Security.Native.so": {
+            "fileVersion": "0.0.0.0"
           },
-          "coreclr.dll": {
-            "fileVersion": "8.0.2426.7010"
+          "libSystem.Security.Cryptography.Native.OpenSsl.so": {
+            "fileVersion": "0.0.0.0"
           },
-          "createdump.exe": {
-            "fileVersion": "8.0.2426.7010"
+          "libclrgc.so": {
+            "fileVersion": "0.0.0.0"
           },
-          "hostfxr.dll": {
-            "fileVersion": "8.0.2426.7010"
+          "libclrjit.so": {
+            "fileVersion": "0.0.0.0"
           },
-          "hostpolicy.dll": {
-            "fileVersion": "8.0.2426.7010"
+          "libcoreclr.so": {
+            "fileVersion": "0.0.0.0"
           },
-          "mscordaccore.dll": {
-            "fileVersion": "8.0.2426.7010"
+          "libcoreclrtraceptprovider.so": {
+            "fileVersion": "0.0.0.0"
           },
-          "mscordaccore_amd64_amd64_8.0.2426.7010.dll": {
-            "fileVersion": "8.0.2426.7010"
+          "libhostfxr.so": {
+            "fileVersion": "0.0.0.0"
           },
-          "mscordbi.dll": {
-            "fileVersion": "8.0.2426.7010"
+          "libhostpolicy.so": {
+            "fileVersion": "0.0.0.0"
           },
-          "mscorrc.dll": {
-            "fileVersion": "8.0.2426.7010"
+          "libmscordaccore.so": {
+            "fileVersion": "0.0.0.0"
           },
-          "msquic.dll": {
-            "fileVersion": "2.4.8.0"
+          "libmscordbi.so": {
+            "fileVersion": "0.0.0.0"
           }
         }
       },
-      "runtimepack.Microsoft.AspNetCore.App.Runtime.win-x64/8.0.24": {
+      "runtimepack.Microsoft.AspNetCore.App.Runtime.linux-x64/8.0.24": {
         "runtime": {
           "Microsoft.AspNetCore.Antiforgery.dll": {
             "assemblyVersion": "8.0.0.0",
@@ -1288,10 +1288,6 @@
             "assemblyVersion": "8.0.0.0",
             "fileVersion": "8.0.2426.7207"
           },
-          "System.Diagnostics.EventLog.Messages.dll": {
-            "assemblyVersion": "8.0.0.0",
-            "fileVersion": "0.0.0.0"
-          },
           "System.Diagnostics.EventLog.dll": {
             "assemblyVersion": "8.0.0.0",
             "fileVersion": "8.0.1525.16413"
@@ -1311,11 +1307,6 @@
           "System.Threading.RateLimiting.dll": {
             "assemblyVersion": "8.0.0.0",
             "fileVersion": "8.0.23.53103"
-          }
-        },
-        "native": {
-          "aspnetcorev2_inprocess.dll": {
-            "fileVersion": "18.0.26022.24"
           }
         }
       },
@@ -2214,7 +2205,7 @@
           "System.Diagnostics.EventLog": "8.0.1"
         },
         "runtime": {
-          "runtimes/win/lib/net8.0/System.ServiceProcess.ServiceController.dll": {
+          "lib/net8.0/System.ServiceProcess.ServiceController.dll": {
             "assemblyVersion": "8.0.0.1",
             "fileVersion": "8.0.1024.46610"
           }
@@ -2264,12 +2255,12 @@
       "serviceable": false,
       "sha512": ""
     },
-    "runtimepack.Microsoft.NETCore.App.Runtime.win-x64/8.0.24": {
+    "runtimepack.Microsoft.NETCore.App.Runtime.linux-x64/8.0.24": {
       "type": "runtimepack",
       "serviceable": false,
       "sha512": ""
     },
-    "runtimepack.Microsoft.AspNetCore.App.Runtime.win-x64/8.0.24": {
+    "runtimepack.Microsoft.AspNetCore.App.Runtime.linux-x64/8.0.24": {
       "type": "runtimepack",
       "serviceable": false,
       "sha512": ""
@@ -2886,8 +2877,39 @@
     }
   },
   "runtimes": {
-    "win-x64": [
-      "win",
+    "android-x64": [
+      "android",
+      "linux-bionic-x64",
+      "linux-bionic",
+      "linux-x64",
+      "linux",
+      "unix-x64",
+      "unix",
+      "any",
+      "base"
+    ],
+    "linux-bionic-x64": [
+      "linux-bionic",
+      "linux-x64",
+      "linux",
+      "unix-x64",
+      "unix",
+      "any",
+      "base"
+    ],
+    "linux-musl-x64": [
+      "linux-musl",
+      "linux-x64",
+      "linux",
+      "unix-x64",
+      "unix",
+      "any",
+      "base"
+    ],
+    "linux-x64": [
+      "linux",
+      "unix-x64",
+      "unix",
       "any",
       "base"
     ]

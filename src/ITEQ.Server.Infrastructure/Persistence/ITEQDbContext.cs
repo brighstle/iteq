@@ -17,6 +17,7 @@ public class ITEQDbContext : DbContext
     public DbSet<Branch> Branches => Set<Branch>();
     public DbSet<SystemSetting> SystemSettings => Set<SystemSetting>();
     public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
+    public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
 
     // Master data
     public DbSet<Product> Products => Set<Product>();
@@ -24,14 +25,22 @@ public class ITEQDbContext : DbContext
     public DbSet<Vendor> Vendors => Set<Vendor>();
     public DbSet<Employee> Employees => Set<Employee>();
     public DbSet<Warehouse> Warehouses => Set<Warehouse>();
+    public DbSet<Bin> Bins => Set<Bin>();
+    public DbSet<Reservation> Reservations => Set<Reservation>();
+    public DbSet<SalesOrder> SalesOrders => Set<SalesOrder>();
+    public DbSet<StockTransfer> StockTransfers => Set<StockTransfer>();
+    // public DbSet<Store> Stores => Set<Store>();  // TODO: Store entity not found - check naming
 
     // Inventory / stock
     public DbSet<StockLedger> StockLedgers => Set<StockLedger>();
     public DbSet<StockCount> StockCounts => Set<StockCount>();
+    public DbSet<StockEntry> StockEntries => Set<StockEntry>();
     public DbSet<FifoLayer> FifoLayers => Set<FifoLayer>();
+    public DbSet<FiscalPeriod> FiscalPeriods => Set<FiscalPeriod>();
 
     // POS / ERP
-    public DbSet<PosSale> PosSales => Set<PosSale>();
+    public DbSet<POSSale> PosSales => Set<POSSale>();
+    public DbSet<POSSale> POSSales => Set<POSSale>();  // Alias for compatibility
     public DbSet<POSCustomer> POSCustomers => Set<POSCustomer>();
     public DbSet<POSProduct> POSProducts => Set<POSProduct>();
     public DbSet<POSInventory> POSInventories => Set<POSInventory>();
@@ -48,11 +57,19 @@ public class ITEQDbContext : DbContext
     public DbSet<ChartOfAccount> ChartOfAccounts => Set<ChartOfAccount>();
     public DbSet<Vat> Vats => Set<Vat>();
     public DbSet<MpesaSettlement> MpesaSettlements => Set<MpesaSettlement>();
+    public DbSet<Invoice> Invoices => Set<Invoice>();
+    public DbSet<Payment> Payments => Set<Payment>();
 
     // Payroll
     public DbSet<PayrollRun> PayrollRuns => Set<PayrollRun>();
     public DbSet<Payslip> Payslips => Set<Payslip>();
     public DbSet<StatutoryDeduction> StatutoryDeductions => Set<StatutoryDeduction>();
+
+    // QC / Quality Control
+    public DbSet<QcInspection> QcInspections => Set<QcInspection>();
+    public DbSet<QcDefect> QcDefects => Set<QcDefect>();
+    public DbSet<QcApproval> QcApprovals => Set<QcApproval>();
+    public DbSet<QcDocumentation> QcDocumentation => Set<QcDocumentation>();
 
     // Dispatch / WMS bridge
     public DbSet<LoadingSheet> LoadingSheets => Set<LoadingSheet>();

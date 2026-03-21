@@ -5,8 +5,9 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace ITEQ.Server.Domain.Entities
 {
     /// <summary>
-    /// Customer entity mapped to iteq.customers table
+    /// Customer entity mapped to public.POSCustomers table
     /// </summary>
+    [Table("POSCustomers", Schema = "public")]
     public class POSCustomer
     {
         public long Id { get; set; }

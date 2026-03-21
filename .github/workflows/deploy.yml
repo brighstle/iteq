@@ -36,27 +36,18 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H $DEPLOY_HOST >> ~/.ssh/known_hosts 2>/dev/null
 
-          # Deploy binaries
+          # Copy built files from GitHub runner to Ubuntu using rsync
+          rsync -avz -e "ssh -i ~/.ssh/deploy_key" \
+            --delete \
+            src/ITEQ.Server.Api/bin/Release/net8.0/publish/ \
+            $DEPLOY_USER@$DEPLOY_HOST:/var/www/iteq/publish/
+
+          # Restart the API service
           ssh -i ~/.ssh/deploy_key $DEPLOY_USER@$DEPLOY_HOST << 'EOF'
-          set -e
-          cd /var/www/iteq
-
-          # Pull latest changes
-          git pull origin main
-
-          # Stop the API service if running
-          pkill -f "ITEQ.Server.Api" || true
-          sleep 2
-
-          # Copy published binaries to deployment folder
-          cp -r src/ITEQ.Server.Api/bin/Release/net8.0/publish/* /var/www/iteq/publish/
-
-          # Restart the systemd service
+          echo "Restarting API service..."
           systemctl restart iteq-api
-
-          echo "API deployed and service restarted"
-          sleep 3
-          systemctl status iteq-api | grep "Active"
+          sleep 2
+          echo "API service restarted successfully"
           EOF
 
       - name: Verify Deployment

@@ -23,7 +23,7 @@ jobs:
         run: |
           cd src/ITEQ.Server.Api
           dotnet clean
-          dotnet publish -c Release -r linux-x64 --self-contained
+          dotnet publish -c Release
 
       - name: Deploy to Ubuntu
         env:
@@ -49,19 +49,14 @@ jobs:
           sleep 2
 
           # Copy published binaries to deployment folder
-          mkdir -p /var/www/iteq/api-deployment
-          cp -r src/ITEQ.Server.Api/bin/Release/net8.0/linux-x64/* /var/www/iteq/api-deployment/
+          cp -r src/ITEQ.Server.Api/bin/Release/net8.0/publish/* /var/www/iteq/publish/
 
-          # Set execute permissions
-          chmod +x /var/www/iteq/api-deployment/ITEQ.Server.Api
+          # Restart the systemd service
+          systemctl restart iteq-api
 
-          # Start the API service in background
-          cd /var/www/iteq/api-deployment
-          nohup ./ITEQ.Server.Api > /tmp/iteq-api.log 2>&1 &
-
-          echo "API deployed and started successfully"
+          echo "API deployed and service restarted"
           sleep 3
-          ps aux | grep "ITEQ.Server.Api" | grep -v grep || echo "WARNING: API process not found"
+          systemctl status iteq-api | grep "Active"
           EOF
 
       - name: Verify Deployment
@@ -75,13 +70,14 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -H $DEPLOY_HOST >> ~/.ssh/known_hosts 2>/dev/null
 
-          # Check if API is running and responding
+          # Check if service is running
           ssh -i ~/.ssh/deploy_key $DEPLOY_USER@$DEPLOY_HOST << 'EOF'
           sleep 3
-          if curl -s http://localhost:5401/api/health &>/dev/null; then
-            echo "✓ API is responding"
+          if systemctl is-active --quiet iteq-api; then
+            echo "✓ API service is running"
+            ps aux | grep ITEQ.Server.Api | grep -v grep
           else
-            echo "⚠ API may not be responding yet, checking logs..."
-            tail -20 /tmp/iteq-api.log
+            echo "✗ API service failed to start"
+            systemctl status iteq-api
           fi
           EOF

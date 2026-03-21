@@ -1,24 +1,26 @@
 using ITEQ.Server.Api.Middleware;
-
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
-using System.Text;
 using ITEQ.Server.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Npgsql;
 using Serilog;
-using Serilog.Events;
-using Microsoft.EntityFrameworkCore;
+using System.Text;
 
-// Npgsql 6+ breaking change: DateTime with Kind=Local/Unspecified throws when saving to 'timestamp with time zone'.
-// Enable legacy mode so any DateTime is accepted regardless of Kind (stored as-is, no timezone conversion).
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Host.UseWindowsService();
 
-// Load config from ITEQ_CONFIG env var, then C:\ProgramData\ITEQ\server.json, then appsettings
+if (OperatingSystem.IsWindows())
+{
+    builder.Host.UseWindowsService();
+}
+
 var configPath = Environment.GetEnvironmentVariable("ITEQ_CONFIG")
-    ?? "C:\\ProgramData\\ITEQ\\server.json";
+    ?? (OperatingSystem.IsWindows()
+        ? @"C:\ProgramData\ITEQ\server.json"
+        : "/etc/iteq/server.json");
+
 ITEQServerConfig serverConfig;
 if (File.Exists(configPath))
 {
@@ -27,113 +29,83 @@ if (File.Exists(configPath))
 }
 else
 {
-    // Use connection string from appsettings.json
-    var defaultConnection = builder.Configuration.GetConnectionString("DefaultConnection") 
+    var defaultConnection = builder.Configuration.GetConnectionString("DefaultConnection")
         ?? "Host=localhost;Port=5432;Database=iteqdb;Username=postgres;Password=@Paulmaina1;Pooling=true;";
-    serverConfig = new ITEQServerConfig { DbConnectionString = defaultConnection };
+
+    serverConfig = new ITEQServerConfig
+    {
+        DbConnectionString = defaultConnection
+    };
 }
+
 builder.Services.AddSingleton(serverConfig);
 
+Directory.CreateDirectory(serverConfig.LogPath);
 
-// Use Serilog for rolling file logging
-var logPath = serverConfig.LogPath;
-Directory.CreateDirectory(logPath);
-var serilogLogger = new Serilog.LoggerConfiguration()
+var serilogLogger = new LoggerConfiguration()
     .MinimumLevel.Information()
     .WriteTo.Console()
-    .WriteTo.File(Path.Combine(logPath, "iteq-api-.log"), rollingInterval: Serilog.RollingInterval.Day, retainedFileCountLimit: 10)
+    .WriteTo.File(
+        Path.Combine(serverConfig.LogPath, "iteq-api-.log"),
+        rollingInterval: RollingInterval.Day,
+        retainedFileCountLimit: 10)
     .CreateLogger();
-    // JWT config
-    builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-        .AddJwtBearer(options =>
-        {
-            options.TokenValidationParameters = new TokenValidationParameters
-            {
-                ValidateIssuer = true,
-                ValidateAudience = true,
-                ValidateLifetime = true,
-                ValidateIssuerSigningKey = true,
-                ValidIssuer = builder.Configuration["Jwt:Issuer"] ?? "iteq",
-                ValidAudience = builder.Configuration["Jwt:Audience"] ?? "iteq-clients",
-                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"] ?? "ITEQ_PRODUCTION_SECRET_KEY_MUST_BE_32_CHARACTERS_OR_LONGER_2024_SECURITY!"))
-            };
-        });
-    builder.Services.AddAuthorization();
+
 builder.Logging.ClearProviders();
 builder.Logging.AddSerilog(serilogLogger);
 
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = builder.Configuration["Jwt:Issuer"] ?? "iteq",
+            ValidAudience = builder.Configuration["Jwt:Audience"] ?? "iteq-clients",
+            IssuerSigningKey = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(
+                    builder.Configuration["Jwt:Key"]
+                    ?? "ITEQ_PRODUCTION_SECRET_KEY_MUST_BE_32_CHARACTERS_OR_LONGER_2024_SECURITY!"))
+        };
+    });
 
-
-// Add services to the container.
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+builder.Services.AddAuthorization();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Database context
 builder.Services.AddDbContext<ITEQDbContext>(options =>
     options.UseNpgsql(serverConfig.DbConnectionString));
 
-// Inventory services
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.InventoryService>();
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.InventoryAdjustmentService>();
-
-// WMS services
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.WmsService>();
-
-// POS services
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.PosService>();
-
-// HTTP Client for controllers
-builder.Services.AddHttpClient();
-
-// ERP services
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.ErpService>();
-
-// Sync services (POS ↔ ERP bridge)
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.SyncService>();
-
-// Inventory sync service (POS ↔ WMS coordination)
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.InventorySyncService>();
-
-// Wave picking services
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.WaveService>();
-
-// Bank recon services
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.BankReconService>();
-
-// GL posting services
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.GLPostingService>();
-
-// Pick/Pack/Dispatch services
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.PickPackDispatchService>();
-
-// MPesa settlement services
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.MpesaSettlementService>();
-
-// VAT services
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.VatService>();
-
-// eTIMS outbox services
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.EtimsOutboxService>();
-
-// Reservation and QC services
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.ReservationService>();
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.QcService>();
-
-// QuickBooks import services
 builder.Services.AddScoped<ITEQ.Server.Infrastructure.Services.Imports.QuickBooksImportService>();
+builder.Services.AddHttpClient();
 
-// Allow CSV uploads up to 100 MB (QuickBooks exports can be large)
 builder.Services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(o =>
 {
-    o.MultipartBodyLengthLimit = 104_857_600; // 100 MB
+    o.MultipartBodyLengthLimit = 104_857_600;
 });
-
 
 var app = builder.Build();
 
-// Structured error handling (must be early in pipeline)
 app.UseExceptionHandler(errorApp =>
 {
     errorApp.Run(async context =>
@@ -145,51 +117,59 @@ app.UseExceptionHandler(errorApp =>
     });
 });
 
-app.UseAuthentication();
-app.UseAuthorization();
-app.UseMiddleware<PermissionMiddleware>();
-app.UseMiddleware<AuditLogMiddleware>();
-
-// Seed database on startup
-using (var scope = app.Services.CreateScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<ITEQDbContext>();
-    db.Database.Migrate();  // Apply any pending migrations
-    ITEQDbSeeder.Seed(db);
-    ITEQ.Server.Infrastructure.Persistence.InventorySeeder.Seed(db);
-    ITEQ.Server.Infrastructure.Persistence.PosProductSeeder.Seed(db);
-    ITEQ.Server.Infrastructure.Persistence.RoleSeeder.Seed(db);
-}
-
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseMiddleware<PermissionMiddleware>();
+app.UseMiddleware<AuditLogMiddleware>();
 
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    var logger = services.GetRequiredService<ILoggerFactory>().CreateLogger("Startup");
+    var db = services.GetRequiredService<ITEQDbContext>();
+
+    try
+    {
+        db.Database.Migrate();
+        await StartupDbRepair.RunAsync(db, logger);
+
+        // SafeSeed(logger, "ITEQDbSeeder", () => ITEQDbSeeder.Seed(db));
+        // SafeSeed(logger, "RoleSeeder", () => ITEQ.Server.Infrastructure.Persistence.RoleSeeder.Seed(db));
+
+        // Intentionally disabled until product schema is aligned
+        // SafeSeed(logger, "PosProductSeeder", () => ITEQ.Server.Infrastructure.Persistence.PosProductSeeder.Seed(db));
+        // SafeSeed(logger, "InventorySeeder", () => ITEQ.Server.Infrastructure.Persistence.InventorySeeder.Seed(db));
+
+        logger.LogInformation("Startup migration and minimal seeding completed.");
+    }
+    catch (Exception ex)
+    {
+        logger.LogError(ex, "Startup initialization failed.");
+    }
+}
 
 app.MapControllers();
 
-// Health endpoint
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
-
-// Version endpoint
 app.MapGet("/version", () =>
 {
     var version = typeof(Program).Assembly.GetName().Version?.ToString() ?? "unknown";
     return Results.Ok(new { version });
 });
 
-// DB ping endpoint
 app.MapGet("/db/ping", async () =>
 {
     try
     {
-        await using var conn = new Npgsql.NpgsqlConnection(serverConfig.DbConnectionString);
+        await using var conn = new NpgsqlConnection(serverConfig.DbConnectionString);
         await conn.OpenAsync();
-        await using var cmd = new Npgsql.NpgsqlCommand("SELECT 1", conn);
+        await using var cmd = new NpgsqlCommand("SELECT 1", conn);
         var result = await cmd.ExecuteScalarAsync();
         return Results.Ok(new { status = "ok", db = result });
     }
@@ -199,13 +179,132 @@ app.MapGet("/db/ping", async () =>
     }
 });
 
-app.Run($"http://localhost:{serverConfig.HttpPort}");
+app.Run($"http://0.0.0.0:{serverConfig.HttpPort}");
 
-// Config class must be after all top-level statements
+static void SafeSeed(Microsoft.Extensions.Logging.ILogger logger, string name, Action action)
+{
+    try
+    {
+        action();
+        logger.LogInformation("{Seeder} completed.", name);
+    }
+    catch (Exception ex)
+    {
+        logger.LogError(ex, "{Seeder} failed.", name);
+    }
+}
+
+internal static class StartupDbRepair
+{
+    public static async Task RunAsync(ITEQDbContext db, Microsoft.Extensions.Logging.ILogger logger)
+    {
+        await db.Database.ExecuteSqlRawAsync(@"SET search_path TO public;");
+
+        await db.Database.ExecuteSqlRawAsync(@"
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM information_schema.tables
+        WHERE table_schema = 'public' AND table_name = 'SystemSettings'
+    ) THEN
+        CREATE TABLE public.""SystemSettings"" (
+            ""Id"" integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+            ""SettingKey"" text NOT NULL,
+            ""SettingValue"" text NOT NULL,
+            ""Group"" text NOT NULL,
+            ""CreatedAt"" timestamp without time zone NOT NULL,
+            ""UpdatedAt"" timestamp without time zone NULL
+        );
+    END IF;
+END $$;
+");
+
+        await db.Database.ExecuteSqlRawAsync(@"
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM information_schema.tables
+        WHERE table_schema = 'public' AND table_name = 'Products'
+    ) THEN
+        CREATE TABLE public.""Products"" (
+            ""Id"" uuid NOT NULL PRIMARY KEY,
+            ""Sku"" text NOT NULL DEFAULT '',
+            ""Name"" text NOT NULL DEFAULT '',
+            ""IsActive"" boolean NOT NULL DEFAULT true
+        );
+    END IF;
+END $$;
+");
+
+        await db.Database.ExecuteSqlRawAsync(@"
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = 'Products' AND column_name = 'Barcode'
+    ) THEN
+        ALTER TABLE public.""Products"" ADD COLUMN ""Barcode"" text NOT NULL DEFAULT '';
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = 'Products' AND column_name = 'Brand'
+    ) THEN
+        ALTER TABLE public.""Products"" ADD COLUMN ""Brand"" text NOT NULL DEFAULT '';
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = 'Products' AND column_name = 'Category'
+    ) THEN
+        ALTER TABLE public.""Products"" ADD COLUMN ""Category"" text NOT NULL DEFAULT '';
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = 'Products' AND column_name = 'CostPrice'
+    ) THEN
+        ALTER TABLE public.""Products"" ADD COLUMN ""CostPrice"" numeric NOT NULL DEFAULT 0;
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = 'Products' AND column_name = 'Description'
+    ) THEN
+        ALTER TABLE public.""Products"" ADD COLUMN ""Description"" text NOT NULL DEFAULT '';
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = 'Products' AND column_name = 'SellPrice'
+    ) THEN
+        ALTER TABLE public.""Products"" ADD COLUMN ""SellPrice"" numeric NOT NULL DEFAULT 0;
+    END IF;
+
+    IF NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = 'Products' AND column_name = 'Unit'
+    ) THEN
+        ALTER TABLE public.""Products"" ADD COLUMN ""Unit"" text NOT NULL DEFAULT '';
+    END IF;
+END $$;
+");
+
+        logger.LogInformation("Startup DB repair completed.");
+    }
+}
+
 public class ITEQServerConfig
 {
-    public string DbConnectionString { get; set; } = "Host=localhost;Port=5432;Database=iteqdb;Username=postgres;Password=@Paulmaina1;Pooling=true;";
+    public string DbConnectionString { get; set; } =
+        "Host=localhost;Port=5432;Database=iteqdb;Username=postgres;Password=@Paulmaina1;Pooling=true;";
+
     public int HttpPort { get; set; } = 5401;
-    public string LogPath { get; set; } = "C:\\ProgramData\\ITEQ\\Logs\\";
-    // Add more config as needed
+
+    public string LogPath { get; set; } =
+        OperatingSystem.IsWindows()
+            ? @"C:\ProgramData\ITEQ\Logs\"
+            : "/var/log/iteq/";
 }

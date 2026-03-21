@@ -31,4 +31,16 @@ namespace ITEQ.Server.Domain.Entities
         public string Reference { get; set; } = string.Empty;
         public bool IsCleared { get; set; } = false;
     }
+
+    public class BankRecon
+    {
+        public Guid Id { get; set; } = Guid.NewGuid();
+        public Guid BankAccountId { get; set; }
+        public DateTime ReconDate { get; set; }
+        public decimal BankBalance { get; set; }
+        public decimal SystemBalance { get; set; }
+        public decimal Variance { get; set; }
+        public string Status { get; set; } = "Pending";
+        public string Notes { get; set; } = string.Empty;
+    }
 }

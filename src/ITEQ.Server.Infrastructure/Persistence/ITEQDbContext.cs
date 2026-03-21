@@ -1,257 +1,364 @@
-using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
 using ITEQ.Server.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 
-namespace ITEQ.Server.Infrastructure.Persistence
+namespace ITEQ.Server.Infrastructure.Persistence;
+
+public class ITEQDbContext : DbContext
 {
-    public class ITEQDbContext : DbContext
+    public ITEQDbContext(DbContextOptions<ITEQDbContext> options) : base(options)
     {
-        public ITEQDbContext(DbContextOptions<ITEQDbContext> options) : base(options) { }
-
-        public DbSet<Branch> Branches { get; set; }
-        public DbSet<User> Users { get; set; }
-        public DbSet<Role> Roles { get; set; }
-        public DbSet<RolePermission> RolePermissions { get; set; }
-        public DbSet<UserRole> UserRoles { get; set; }
-        public DbSet<UserBranchAccess> UserBranchAccesses { get; set; }
-        public DbSet<AuditLog> AuditLogs { get; set; }
-        public DbSet<SystemSetting> SystemSettings { get; set; }
-        public DbSet<ChartOfAccount> ChartOfAccounts { get; set; }
-        public DbSet<GLJournal> GLJournals { get; set; }
-        public DbSet<GLEntry> GLEntries { get; set; }
-        public DbSet<FiscalPeriod> FiscalPeriods { get; set; }
-        public DbSet<Product> Products { get; set; }
-        public DbSet<Warehouse> Warehouses { get; set; }
-        public DbSet<Bin> Bins { get; set; }
-        public DbSet<StockLedger> StockLedgers { get; set; }
-        public DbSet<FifoLayer> FifoLayers { get; set; }
-        public DbSet<StockTransfer> StockTransfers { get; set; }
-        public DbSet<StockCount> StockCounts { get; set; }
-        public DbSet<StockCountBin> StockCountBins { get; set; }
-        public DbSet<StockCountLine> StockCountLines { get; set; }
-        public DbSet<LoadingSheet> LoadingSheets { get; set; }
-
-        public DbSet<StockEntry> StockEntries { get; set; }
-
-        public DbSet<Vendor> Vendors { get; set; }
-        public DbSet<Employee> Employees { get; set; }
-        public DbSet<Customer> Customers { get; set; }
-        public DbSet<BankAccount> BankAccounts { get; set; }
-        public DbSet<BankStatement> BankStatements { get; set; }
-        public DbSet<MpesaSettlement> MpesaSettlements { get; set; }
-
-        // VAT Entities
-        public DbSet<VatRate> VatRates { get; set; }
-        public DbSet<VatCategory> VatCategories { get; set; }
-        public DbSet<VatPosting> VatPostings { get; set; }
-
-        // ERP Entities
-        public DbSet<SalesOrder> SalesOrders { get; set; }
-        public DbSet<SalesOrderItem> SalesOrderItems { get; set; }
-        public DbSet<Invoice> Invoices { get; set; }
-        public DbSet<Payment> Payments { get; set; }
-
-        // Stock Reservation & QC Entities
-        public DbSet<Reservation> Reservations { get; set; }
-        public DbSet<QcInspection> QcInspections { get; set; }
-        public DbSet<QcDefect> QcDefects { get; set; }
-        public DbSet<QcDocumentation> QcDocumentation { get; set; }
-        public DbSet<QcApproval> QcApprovals { get; set; }
-
-        // POS Module Entities
-        public DbSet<POSCustomer> POSCustomers { get; set; }
-        public DbSet<POSProduct> POSProducts { get; set; }
-        public DbSet<POSInventory> POSInventories { get; set; }
-        public DbSet<POSSale> POSSales { get; set; }
-        public DbSet<POSSaleItem> POSSaleItems { get; set; }
-        public DbSet<POSPayment> POSPayments { get; set; }
-        public DbSet<POSStockMove> POSStockMoves { get; set; }
-
-        // Keyless entity for querying iteq.stores table - used by test endpoints
-        public DbSet<StoreRow> Stores { get; set; }
-            // Payroll/HR placeholder tables for build
-            public DbSet<PayrollRun> PayrollRuns { get; set; }
-            public DbSet<Payslip> Payslips { get; set; }
-            public DbSet<StatutoryDeduction> StatutoryDeductions { get; set; }
-
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            // DO NOT set global default schema - existing migrations use public schema
-            // Only POS entities will explicitly use iteq schema
-
-            // Configure StoreRow as keyless entity (read-only view of iteq.stores table)
-            modelBuilder.Entity<StoreRow>()
-                .HasNoKey()
-                .ToTable("stores", schema: "iteq");
-
-            // Indexes for branch_id, date, and keys
-            modelBuilder.Entity<Branch>().HasIndex(b => b.Code).IsUnique();
-            modelBuilder.Entity<User>().HasIndex(u => u.Username).IsUnique();
-            modelBuilder.Entity<Role>().HasIndex(r => r.Name).IsUnique();
-            modelBuilder.Entity<SystemSetting>().HasIndex(s => s.SettingKey).IsUnique();
-            modelBuilder.Entity<ChartOfAccount>().HasIndex(a => a.Code).IsUnique();
-            modelBuilder.Entity<GLJournal>().HasIndex(j => new { j.BranchId, j.Date });
-            modelBuilder.Entity<GLEntry>().HasIndex(e => new { e.JournalId, e.AccountId });
-            modelBuilder.Entity<Product>().HasIndex(p => p.Sku).IsUnique();
-            modelBuilder.Entity<StockEntry>().HasIndex(s => new { s.ProductId, s.Date });
-            modelBuilder.Entity<Warehouse>().HasIndex(w => w.Code).IsUnique();
-            modelBuilder.Entity<Bin>().HasIndex(b => new { b.WarehouseId, b.Name });
-            modelBuilder.Entity<StockLedger>().HasIndex(s => new { s.ProductId, s.WarehouseId, s.BinId, s.Date });
-            modelBuilder.Entity<StockLedger>().HasIndex(s => s.BranchId);
-            modelBuilder.Entity<FifoLayer>().HasIndex(f => new { f.ProductId, f.WarehouseId, f.BinId, f.Date });
-            modelBuilder.Entity<FifoLayer>().HasIndex(f => f.BranchId);
-            modelBuilder.Entity<StockCount>().ToTable("stock_counts");
-            modelBuilder.Entity<StockCountBin>().ToTable("stock_count_bins");
-            modelBuilder.Entity<StockCountLine>().ToTable("stock_count_lines");
-            modelBuilder.Entity<StockCount>().HasMany(x => x.Bins).WithOne(x => x.StockCount).HasForeignKey(x => x.StockCountId);
-            modelBuilder.Entity<StockCount>().HasMany(x => x.Lines).WithOne(x => x.StockCount).HasForeignKey(x => x.StockCountId);
-            modelBuilder.Entity<StockCountBin>().HasIndex(x => new { x.StockCountId, x.BinId }).IsUnique();
-            modelBuilder.Entity<StockCountLine>().HasIndex(x => new { x.StockCountId, x.BinId, x.ProductId }).IsUnique();
-
-            // QC & Reservation Indexes
-            modelBuilder.Entity<Reservation>().HasIndex(r => new { r.SalesOrderId, r.ProductId });
-            modelBuilder.Entity<Reservation>().HasIndex(r => r.IsPicked);
-            modelBuilder.Entity<QcInspection>().HasIndex(q => new { q.ReceiptId, q.ProductId });
-            modelBuilder.Entity<QcInspection>().HasIndex(q => q.Status);
-            modelBuilder.Entity<QcDefect>().HasIndex(d => d.QcInspectionId);
-            modelBuilder.Entity<QcDocumentation>().HasIndex(d => d.QcInspectionId);
-
-            // POS Module Mappings
-            ConfigurePOSEntities(modelBuilder);
-
-            // Relationships and additional indexes can be added as needed
-        }
-
-        private void ConfigurePOSEntities(ModelBuilder modelBuilder)
-        {
-            // POSCustomer (iteq.customers table)
-            modelBuilder.Entity<POSCustomer>(entity =>
-            {
-                entity.ToTable("customers", schema: "iteq");
-                entity.HasKey(e => e.Id);
-                entity.Property(e => e.Name).IsRequired().HasMaxLength(255);
-                entity.Property(e => e.Code).HasMaxLength(100);
-                entity.Property(e => e.Phone).HasMaxLength(50);
-                entity.Property(e => e.Email).HasMaxLength(150);
-                entity.Property(e => e.Location).HasMaxLength(255);
-                entity.Property(e => e.Balance).HasPrecision(18, 2);
-                entity.Property(e => e.Credit).HasPrecision(18, 2);
-                entity.HasIndex(e => e.Code).IsUnique().HasFilter("\"Code\" IS NOT NULL AND \"Code\" <> ''");
-            });
-
-            // POSProduct (iteq.products table)
-            modelBuilder.Entity<POSProduct>(entity =>
-            {
-                entity.ToTable("products", schema: "iteq");
-                entity.HasKey(e => e.Id);
-                entity.Property(e => e.Sku).IsRequired().HasMaxLength(100);
-                entity.Property(e => e.Barcode).HasMaxLength(100);
-                entity.Property(e => e.Name).IsRequired().HasMaxLength(255);
-                entity.Property(e => e.Description).HasMaxLength(1000);
-                entity.Property(e => e.CostPrice).HasPrecision(18, 2);
-                entity.Property(e => e.SellPrice).HasPrecision(18, 2);
-                entity.Property(e => e.TaxRate).HasPrecision(5, 2);
-                entity.HasIndex(e => e.Sku).IsUnique();
-                // Barcode is optional; only enforce uniqueness when non-null/non-empty
-                entity.HasIndex(e => e.Barcode).IsUnique().HasFilter("barcode IS NOT NULL AND barcode <> ''");
-            });
-
-            // POSInventory (iteq.inventory table) - Composite key
-            modelBuilder.Entity<POSInventory>(entity =>
-            {
-                entity.ToTable("inventory", schema: "iteq");
-                entity.HasKey(e => new { e.StoreId, e.ProductId });
-                entity.Property(e => e.QtyOnHand).HasDefaultValue(0);
-                entity.HasOne(e => e.Product)
-                    .WithMany(p => p.InventoryRecords)
-                    .HasForeignKey(e => e.ProductId)
-                    .OnDelete(DeleteBehavior.Restrict);
-            });
-
-            // POSSale (iteq.sales table)
-            modelBuilder.Entity<POSSale>(entity =>
-            {
-                entity.ToTable("sales", schema: "iteq");
-                entity.HasKey(e => e.Id);
-                entity.Property(e => e.SaleNo).IsRequired().HasMaxLength(50);
-                entity.Property(e => e.Subtotal).HasPrecision(18, 2);
-                entity.Property(e => e.DiscountTotal).HasPrecision(18, 2);
-                entity.Property(e => e.TaxTotal).HasPrecision(18, 2);
-                entity.Property(e => e.Total).HasPrecision(18, 2);
-                entity.Property(e => e.Status).HasMaxLength(50);
-                entity.Property(e => e.Notes).HasMaxLength(500);
-                entity.HasIndex(e => e.SaleNo).IsUnique();
-                entity.HasMany(e => e.Items)
-                    .WithOne(i => i.Sale)
-                    .HasForeignKey(i => i.SaleId)
-                    .OnDelete(DeleteBehavior.Cascade);
-                entity.HasMany(e => e.Payments)
-                    .WithOne(p => p.Sale)
-                    .HasForeignKey(p => p.SaleId)
-                    .OnDelete(DeleteBehavior.Cascade);
-            });
-
-            // POSSaleItem (iteq.sale_items table)
-            modelBuilder.Entity<POSSaleItem>(entity =>
-            {
-                entity.ToTable("sale_items", schema: "iteq");
-                entity.HasKey(e => e.Id);
-                entity.Property(e => e.UnitPrice).HasPrecision(18, 2);
-                entity.Property(e => e.TaxRate).HasPrecision(5, 2);
-                entity.Property(e => e.DiscountAmount).HasPrecision(18, 2);
-                entity.Property(e => e.LineTotal).HasPrecision(18, 2);
-                entity.HasOne(e => e.Sale)
-                    .WithMany(s => s.Items)
-                    .HasForeignKey(e => e.SaleId)
-                    .OnDelete(DeleteBehavior.Cascade);
-                entity.HasOne(e => e.Product)
-                    .WithMany(p => p.SaleItems)
-                    .HasForeignKey(e => e.ProductId)
-                    .OnDelete(DeleteBehavior.Restrict);
-            });
-
-            // POSPayment (iteq.payments table)
-            modelBuilder.Entity<POSPayment>(entity =>
-            {
-                entity.ToTable("payments", schema: "iteq");
-                entity.HasKey(e => e.Id);
-                entity.Property(e => e.Method).IsRequired().HasMaxLength(50);
-                entity.Property(e => e.Amount).HasPrecision(18, 2);
-                entity.Property(e => e.RefNo).HasMaxLength(100);
-                entity.HasOne(e => e.Sale)
-                    .WithMany(s => s.Payments)
-                    .HasForeignKey(e => e.SaleId)
-                    .OnDelete(DeleteBehavior.Cascade);
-            });
-
-            // POSStockMove (iteq.stock_moves table)
-            modelBuilder.Entity<POSStockMove>(entity =>
-            {
-                entity.ToTable("stock_moves", schema: "iteq");
-                entity.HasKey(e => e.Id);
-                entity.Property(e => e.MoveType).IsRequired().HasMaxLength(50);
-                entity.Property(e => e.ReferenceType).HasMaxLength(50);
-                entity.Property(e => e.ReferenceId).HasMaxLength(100);
-                entity.Property(e => e.UnitCost).HasPrecision(18, 2);
-                entity.Property(e => e.Notes).HasMaxLength(500);
-                entity.HasOne(e => e.Product)
-                    .WithMany(p => p.StockMoves)
-                    .HasForeignKey(e => e.ProductId)
-                    .OnDelete(DeleteBehavior.Restrict);
-                entity.HasIndex(e => new { e.StoreId, e.MoveDate });
-            });
-        }
     }
 
-    /// <summary>
-    /// Keyless entity for reading store data from iteq.stores table.
-    /// Used by DbTestController for testing database connectivity.
-    /// </summary>
-    public class StoreRow
+    // Core ERP / Admin
+    public DbSet<User> Users => Set<User>();
+    public DbSet<Role> Roles => Set<Role>();
+    public DbSet<UserRole> UserRoles => Set<UserRole>();
+    public DbSet<UserBranchAccess> UserBranchAccesses => Set<UserBranchAccess>();
+    public DbSet<Branch> Branches => Set<Branch>();
+    public DbSet<SystemSetting> SystemSettings => Set<SystemSetting>();
+    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
+
+    // Master data
+    public DbSet<Product> Products => Set<Product>();
+    public DbSet<Customer> Customers => Set<Customer>();
+    public DbSet<Vendor> Vendors => Set<Vendor>();
+    public DbSet<Employee> Employees => Set<Employee>();
+    public DbSet<Warehouse> Warehouses => Set<Warehouse>();
+
+    // Inventory / stock
+    public DbSet<StockLedger> StockLedgers => Set<StockLedger>();
+    public DbSet<StockCount> StockCounts => Set<StockCount>();
+    public DbSet<FifoLayer> FifoLayers => Set<FifoLayer>();
+
+    // POS / ERP
+    public DbSet<PosSale> PosSales => Set<PosSale>();
+    public DbSet<POSCustomer> POSCustomers => Set<POSCustomer>();
+    public DbSet<POSProduct> POSProducts => Set<POSProduct>();
+    public DbSet<POSInventory> POSInventories => Set<POSInventory>();
+    public DbSet<POSSaleItem> POSSaleItems => Set<POSSaleItem>();
+    public DbSet<POSPayment> POSPayments => Set<POSPayment>();
+    public DbSet<POSStockMove> POSStockMoves => Set<POSStockMove>();
+
+    // Finance / banking
+    public DbSet<BankAccount> BankAccounts => Set<BankAccount>();
+    public DbSet<BankRecon> BankRecons => Set<BankRecon>();
+    public DbSet<BankStatement> BankStatements => Set<BankStatement>();
+    public DbSet<GLEntry> GLEntries => Set<GLEntry>();
+    public DbSet<GLJournal> GLJournals => Set<GLJournal>();
+    public DbSet<ChartOfAccount> ChartOfAccounts => Set<ChartOfAccount>();
+    public DbSet<Vat> Vats => Set<Vat>();
+    public DbSet<MpesaSettlement> MpesaSettlements => Set<MpesaSettlement>();
+
+    // Payroll
+    public DbSet<PayrollRun> PayrollRuns => Set<PayrollRun>();
+    public DbSet<Payslip> Payslips => Set<Payslip>();
+    public DbSet<StatutoryDeduction> StatutoryDeductions => Set<StatutoryDeduction>();
+
+    // Dispatch / WMS bridge
+    public DbSet<LoadingSheet> LoadingSheets => Set<LoadingSheet>();
+    public DbSet<PickPackDispatch> PickPackDispatches => Set<PickPackDispatch>();
+    public DbSet<EtimsOutbox> EtimsOutbox => Set<EtimsOutbox>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        public long Id { get; set; }
-        public string Code { get; set; }
-        public string Name { get; set; }
+        base.OnModelCreating(modelBuilder);
+
+        // PERMANENT FIX:
+        // This API must use ONE schema consistently.
+        modelBuilder.HasDefaultSchema("public");
+
+        ConfigureSecurity(modelBuilder);
+        ConfigureMasters(modelBuilder);
+        ConfigureInventory(modelBuilder);
+        ConfigureFinance(modelBuilder);
+        ConfigurePayroll(modelBuilder);
+        ConfigureOperations(modelBuilder);
+        ConfigurePOS(modelBuilder);
+    }
+
+    private static void ConfigureSecurity(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<User>(entity =>
+        {
+            entity.ToTable("Users", "public");
+            entity.HasKey(x => x.Id);
+
+            entity.Property(x => x.Username).IsRequired();
+            entity.Property(x => x.PasswordHash).IsRequired();
+            entity.Property(x => x.Email).HasDefaultValue(string.Empty);
+
+            entity.HasIndex(x => x.Username).IsUnique();
+        });
+
+        modelBuilder.Entity<Role>(entity =>
+        {
+            entity.ToTable("Roles", "public");
+            entity.HasKey(x => x.Id);
+
+            entity.Property(x => x.Name).IsRequired();
+            entity.HasIndex(x => x.Name).IsUnique();
+        });
+
+        modelBuilder.Entity<UserRole>(entity =>
+        {
+            entity.ToTable("UserRoles", "public");
+            entity.HasKey(x => x.Id);
+
+            entity.HasIndex(x => new { x.UserId, x.RoleId }).IsUnique();
+        });
+
+        modelBuilder.Entity<UserBranchAccess>(entity =>
+        {
+            entity.ToTable("UserBranchAccesses", "public");
+            entity.HasKey(x => x.Id);
+
+            entity.HasIndex(x => new { x.UserId, x.BranchId }).IsUnique();
+        });
+
+        modelBuilder.Entity<Branch>(entity =>
+        {
+            entity.ToTable("Branches", "public");
+            entity.HasKey(x => x.Id);
+
+            entity.Property(x => x.Code).IsRequired();
+            entity.Property(x => x.Name).IsRequired();
+
+            entity.HasIndex(x => x.Code).IsUnique();
+        });
+
+        modelBuilder.Entity<SystemSetting>(entity =>
+        {
+            entity.ToTable("SystemSettings", "public");
+            entity.HasKey(x => x.Id);
+
+            entity.Property(x => x.SettingKey).IsRequired();
+            entity.Property(x => x.SettingValue).IsRequired();
+            entity.Property(x => x.Group).IsRequired();
+
+            entity.HasIndex(x => x.SettingKey).IsUnique();
+        });
+
+        modelBuilder.Entity<AuditLog>(entity =>
+        {
+            entity.ToTable("AuditLogs", "public");
+            entity.HasKey(x => x.Id);
+        });
+    }
+
+    private static void ConfigureMasters(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Product>(entity =>
+        {
+            entity.ToTable("Products", "public");
+            entity.HasKey(x => x.Id);
+
+            entity.Property(x => x.Sku).IsRequired();
+            entity.Property(x => x.Name).IsRequired();
+
+            entity.Property(x => x.Barcode).HasDefaultValue(string.Empty);
+            entity.Property(x => x.Brand).HasDefaultValue(string.Empty);
+            entity.Property(x => x.Category).HasDefaultValue(string.Empty);
+            entity.Property(x => x.Description).HasDefaultValue(string.Empty);
+            entity.Property(x => x.Unit).HasDefaultValue(string.Empty);
+
+            entity.Property(x => x.CostPrice).HasColumnType("numeric");
+            entity.Property(x => x.SellPrice).HasColumnType("numeric");
+
+            entity.HasIndex(x => x.Sku).IsUnique(false);
+            entity.HasIndex(x => x.Barcode).IsUnique(false);
+        });
+
+        modelBuilder.Entity<Customer>(entity =>
+        {
+            entity.ToTable("Customers", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<Vendor>(entity =>
+        {
+            entity.ToTable("Vendors", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<Employee>(entity =>
+        {
+            entity.ToTable("Employees", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<Warehouse>(entity =>
+        {
+            entity.ToTable("Warehouses", "public");
+            entity.HasKey(x => x.Id);
+        });
+    }
+
+    private static void ConfigureInventory(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<StockLedger>(entity =>
+        {
+            entity.ToTable("StockLedgers", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<StockCount>(entity =>
+        {
+            entity.ToTable("StockCounts", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<FifoLayer>(entity =>
+        {
+            entity.ToTable("FifoLayers", "public");
+            entity.HasKey(x => x.Id);
+        });
+    }
+
+    private static void ConfigureFinance(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<BankAccount>(entity =>
+        {
+            entity.ToTable("BankAccounts", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<BankRecon>(entity =>
+        {
+            entity.ToTable("BankRecons", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<BankStatement>(entity =>
+        {
+            entity.ToTable("BankStatements", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<GLEntry>(entity =>
+        {
+            entity.ToTable("GLEntries", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<GLJournal>(entity =>
+        {
+            entity.ToTable("GLJournals", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<ChartOfAccount>(entity =>
+        {
+            entity.ToTable("ChartOfAccounts", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<Vat>(entity =>
+        {
+            entity.ToTable("Vats", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<MpesaSettlement>(entity =>
+        {
+            entity.ToTable("MpesaSettlements", "public");
+            entity.HasKey(x => x.Id);
+        });
+    }
+
+    private static void ConfigurePayroll(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<PayrollRun>(entity =>
+        {
+            entity.ToTable("PayrollRuns", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<Payslip>(entity =>
+        {
+            entity.ToTable("Payslips", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<StatutoryDeduction>(entity =>
+        {
+            entity.ToTable("StatutoryDeductions", "public");
+            entity.HasKey(x => x.Id);
+        });
+    }
+
+    private static void ConfigureOperations(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<PosSale>(entity =>
+        {
+            entity.ToTable("PosSales", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<LoadingSheet>(entity =>
+        {
+            entity.ToTable("LoadingSheets", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<PickPackDispatch>(entity =>
+        {
+            entity.ToTable("PickPackDispatches", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<EtimsOutbox>(entity =>
+        {
+            entity.ToTable("EtimsOutbox", "public");
+            entity.HasKey(x => x.Id);
+        });
+    }
+
+    private static void ConfigurePOS(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<POSCustomer>(entity =>
+        {
+            entity.ToTable("POSCustomers", "public");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Name).IsRequired();
+            entity.Property(x => x.Code).IsRequired();
+        });
+
+        modelBuilder.Entity<POSProduct>(entity =>
+        {
+            entity.ToTable("POSProducts", "public");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Sku).IsRequired();
+            entity.Property(x => x.Name).IsRequired();
+            entity.HasMany(x => x.InventoryRecords).WithOne(x => x.Product);
+            entity.HasMany(x => x.SaleItems).WithOne(x => x.Product);
+            entity.HasMany(x => x.StockMoves).WithOne(x => x.Product);
+        });
+
+        modelBuilder.Entity<POSInventory>(entity =>
+        {
+            entity.ToTable("POSInventory", "public");
+            entity.HasKey(x => new { x.StoreId, x.ProductId });
+            entity.HasOne(x => x.Product).WithMany(x => x.InventoryRecords);
+        });
+
+        modelBuilder.Entity<POSSaleItem>(entity =>
+        {
+            entity.ToTable("POSSaleItems", "public");
+            entity.HasKey(x => x.Id);
+            entity.HasOne(x => x.Product).WithMany(x => x.SaleItems);
+        });
+
+        modelBuilder.Entity<POSPayment>(entity =>
+        {
+            entity.ToTable("POSPayments", "public");
+            entity.HasKey(x => x.Id);
+        });
+
+        modelBuilder.Entity<POSStockMove>(entity =>
+        {
+            entity.ToTable("POSStockMoves", "public");
+            entity.HasKey(x => x.Id);
+            entity.HasOne(x => x.Product).WithMany(x => x.StockMoves);
+        });
     }
 }

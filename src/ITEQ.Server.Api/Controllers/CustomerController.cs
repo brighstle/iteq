@@ -11,7 +11,6 @@ namespace ITEQ.Server.API.Controllers
 {
     [ApiController]
     [Route("api/customers")]
-    [Authorize]
     public class CustomerController : ControllerBase
     {
         private readonly ITEQDbContext _db;

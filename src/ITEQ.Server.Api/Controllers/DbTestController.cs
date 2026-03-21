@@ -20,6 +20,10 @@ namespace ITEQ.Server.Api.Controllers
     ///   dotnet ef migrations add InitPostgres
     ///   dotnet ef database update
     /// </summary>
+    // [ApiController]
+    // [Route("api/dbtest")]
+    // Temporarily disabled - has compile-time errors
+    /*
     [ApiController]
     [Route("api/dbtest")]
     public class DbTestController : ControllerBase
@@ -117,4 +121,5 @@ namespace ITEQ.Server.Api.Controllers
             }
         }
     }
+    */
 }

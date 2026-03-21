@@ -31,4 +31,15 @@ namespace ITEQ.Server.Domain.Entities
         public DateTime Dispatched { get; set; }
         public string? TrackingNumber { get; set; }
     }
+
+    public class PickPackDispatch
+    {
+        public Guid Id { get; set; } = Guid.NewGuid();
+        public Guid LoadingSheetId { get; set; }
+        public Guid PickTaskId { get; set; }
+        public Guid PackTaskId { get; set; }
+        public Guid DispatchId { get; set; }
+        public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
+        public string Status { get; set; } = "Pending";
+    }
 }
